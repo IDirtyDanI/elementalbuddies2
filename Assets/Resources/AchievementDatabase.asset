@@ -21,6 +21,10 @@ MonoBehaviour:
     Threshold: 6
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 1
   - Id: bulwark
     Title: Bollwerk
@@ -30,6 +34,10 @@ MonoBehaviour:
     Threshold: 10
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 2
   - Id: twin_power
     Title: Zwillingskraft
@@ -39,6 +47,10 @@ MonoBehaviour:
     Threshold: 2
     Level: 2
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 3
   - Id: master_fire
     Title: Feuermeister
@@ -48,6 +60,10 @@ MonoBehaviour:
     Threshold: 2
     Level: 3
     Element: 0
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 4
   - Id: master_ice
     Title: Eismeister
@@ -57,6 +73,10 @@ MonoBehaviour:
     Threshold: 2
     Level: 3
     Element: 1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 5
   - Id: master_earth
     Title: Erdmeister
@@ -66,6 +86,10 @@ MonoBehaviour:
     Threshold: 2
     Level: 3
     Element: 2
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 6
   - Id: master_light
     Title: Lichtmeister
@@ -75,6 +99,10 @@ MonoBehaviour:
     Threshold: 2
     Level: 3
     Element: 3
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 7
   - Id: fusionist
     Title: Fusionist
@@ -84,6 +112,10 @@ MonoBehaviour:
     Threshold: 2
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 8
   - Id: unshakable
     Title: "Unersch\xFCtterlich"
@@ -93,6 +125,10 @@ MonoBehaviour:
     Threshold: 25
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 8
   - Id: bonebreaker
     Title: Knochenbrecher
@@ -102,6 +138,10 @@ MonoBehaviour:
     Threshold: 1
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 0
   - Id: boss_slayer
     Title: "Bosst\xF6ter"
@@ -111,6 +151,10 @@ MonoBehaviour:
     Threshold: 3
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 0
   - Id: soul_collector
     Title: Seelensammler
@@ -120,6 +164,10 @@ MonoBehaviour:
     Threshold: 1000
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 0
   - Id: primal_force
     Title: Urgewalt
@@ -129,6 +177,10 @@ MonoBehaviour:
     Threshold: 1
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 0
   - Id: first_night
     Title: Erste Nacht
@@ -138,6 +190,10 @@ MonoBehaviour:
     Threshold: 3
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 0
   - Id: dawn
     Title: Morgengrauen
@@ -147,6 +203,10 @@ MonoBehaviour:
     Threshold: 1
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 9
   - Id: bloodlust
     Title: Blutdurst
@@ -156,6 +216,10 @@ MonoBehaviour:
     Threshold: 15
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 10
   - Id: spiritcaller
     Title: Geisterrufer
@@ -165,7 +229,356 @@ MonoBehaviour:
     Threshold: 20
     Level: 0
     Element: -1
+    Champion: -1
+    MinRank: 0
+    MapId: 
+    Requires: []
     Unlock: 11
+  - Id: mage_apprentice
+    Title: Zauberlehrling
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 10
+    Level: 2
+    Element: -1
+    Champion: 0
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: mage_fusion
+    Title: Elementarbund
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 2
+    Threshold: 2
+    Level: 2
+    Element: -1
+    Champion: 0
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: mage_bosses
+    Title: Flammenprobe
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 3
+    Threshold: 2
+    Level: 2
+    Element: -1
+    Champion: 0
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: mage_dawn
+    Title: Sternstunde
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 7
+    Threshold: 1
+    Level: 2
+    Element: -1
+    Champion: 0
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: mage_gold
+    Title: Goldener Magier
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 40
+    Level: 2
+    Element: -1
+    Champion: 0
+    MinRank: 3
+    MapId: 
+    Requires:
+    - mage_apprentice
+    - mage_fusion
+    - mage_bosses
+    - mage_dawn
+    Unlock: 0
+  - Id: knight_guard
+    Title: Schildwache
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 12
+    Level: 2
+    Element: -1
+    Champion: 1
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: knight_boss
+    Title: Bossbezwinger
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 3
+    Threshold: 1
+    Level: 2
+    Element: -1
+    Champion: 1
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: knight_bosses
+    Title: "K\xF6nigsgarde"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 3
+    Threshold: 3
+    Level: 2
+    Element: -1
+    Champion: 1
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: knight_dawn
+    Title: Erster Sonnenstrahl
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 7
+    Threshold: 1
+    Level: 2
+    Element: -1
+    Champion: 1
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: knight_gold
+    Title: "Goldener Schwertk\xE4mpfer"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 40
+    Level: 2
+    Element: -1
+    Champion: 1
+    MinRank: 3
+    MapId: 
+    Requires:
+    - knight_guard
+    - knight_boss
+    - knight_bosses
+    - knight_dawn
+    Unlock: 0
+  - Id: archer_eagle
+    Title: Adlerauge
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 12
+    Level: 2
+    Element: -1
+    Champion: 2
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: archer_loot
+    Title: "Beutej\xE4ger"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 5
+    Threshold: 800
+    Level: 2
+    Element: -1
+    Champion: 2
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: archer_ranger
+    Title: "Waldl\xE4ufer"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 15
+    Level: 2
+    Element: -1
+    Champion: 2
+    MinRank: 0
+    MapId: forest
+    Requires: []
+    Unlock: 0
+  - Id: archer_dawn
+    Title: Schattenpfad
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 7
+    Threshold: 1
+    Level: 2
+    Element: -1
+    Champion: 2
+    MinRank: 0
+    MapId: forest
+    Requires: []
+    Unlock: 0
+  - Id: archer_gold
+    Title: "Goldener Bogensch\xFCtze"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 40
+    Level: 2
+    Element: -1
+    Champion: 2
+    MinRank: 3
+    MapId: 
+    Requires:
+    - archer_eagle
+    - archer_loot
+    - archer_ranger
+    - archer_dawn
+    Unlock: 0
+  - Id: berserker_frenzy
+    Title: Kampfrausch
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 12
+    Level: 2
+    Element: -1
+    Champion: 3
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: berserker_skulls
+    Title: "Sch\xE4delspalter"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 3
+    Threshold: 2
+    Level: 2
+    Element: -1
+    Champion: 3
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: berserker_harvest
+    Title: Blutige Ernte
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 5
+    Threshold: 1500
+    Level: 2
+    Element: -1
+    Champion: 3
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: berserker_dawn
+    Title: "Glut der Morgenr\xF6te"
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 7
+    Threshold: 1
+    Level: 2
+    Element: -1
+    Champion: 3
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: berserker_gold
+    Title: Goldener Berserker
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 40
+    Level: 2
+    Element: -1
+    Champion: 3
+    MinRank: 3
+    MapId: 
+    Requires:
+    - berserker_frenzy
+    - berserker_skulls
+    - berserker_harvest
+    - berserker_dawn
+    Unlock: 0
+  - Id: shaman_ancestors
+    Title: Ahnenruf
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 12
+    Level: 2
+    Element: -1
+    Champion: 4
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: shaman_bond
+    Title: Geisterbund
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 2
+    Threshold: 3
+    Level: 2
+    Element: -1
+    Champion: 4
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: shaman_elements
+    Title: Stimme der Elemente
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 1
+    Threshold: 4
+    Level: 3
+    Element: -1
+    Champion: 4
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: shaman_dawn
+    Title: Geisterstunde
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 7
+    Threshold: 1
+    Level: 2
+    Element: -1
+    Champion: 4
+    MinRank: 0
+    MapId: 
+    Requires: []
+    Unlock: 0
+  - Id: shaman_gold
+    Title: Goldener Schamane
+    Description: 
+    Icon: {fileID: 0}
+    Condition: 0
+    Threshold: 40
+    Level: 2
+    Element: -1
+    Champion: 4
+    MinRank: 3
+    MapId: 
+    Requires:
+    - shaman_ancestors
+    - shaman_bond
+    - shaman_elements
+    - shaman_dawn
+    Unlock: 0
   Unlocks:
   - Id: 1
     Name: "Schwertk\xE4mpfer"

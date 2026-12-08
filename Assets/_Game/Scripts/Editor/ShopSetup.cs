@@ -8,10 +8,10 @@ namespace ElementalBuddies.EditorTools
     // Erzeugt den Inhalt des Skin-Shops (Plan: wiki/Design/Shop-Plan.md). Menü: BuddyTD → Shop → Katalog erzeugen.
     // Idempotent: vorhandene, hier erzeugte Assets werden an Ort und Stelle überschrieben (GUIDs/Ids bleiben stabil).
     // Ausgabe unter Assets/_Game/Shop/:
-    //   Materials/Skins/  Kopien der Heroes2-Champion-Materialien mit neuen Farben (8 Rüstungs-Sätze)
+    //   Materials/Skins/  Kopien der Heroes2-Champion-Materialien mit neuen Farben (10 Rüstungs-Sätze, 5 Gold-Sätze, Gold-Waffen-Satz)
     //   Fx/               Partikel-Effekte (Shuriken, mobilfreundlich: wenige Partikel, keine Lichter, Add/Alpha-Materialien aus VFX/)
     //   Prefabs/          Waffen/Zusatzteile mit Effekt (Variante des FBX: Ursprung/Achsen/„Grip2“ unverändert, Effekt am FxAnchor)
-    //   Items/            20 ShopItemSO (je Champion 2 Waffen + 2 Rüstungen)
+    //   Items/            30 ShopItemSO (je Champion 2 Waffen + 2 Rüstungen + Gold-Waffe/-Rüstung als Erfolgs-Belohnung)
     //   Icons/            256²-Icons (Editor-Render, transparenter Hintergrund)
     // Katalog: Assets/_Game/Resources/ShopCatalog.asset
     public static class ShopSetup
@@ -111,9 +111,85 @@ namespace ElementalBuddies.EditorTools
             return new Tint { Source = src, Color = new Color(r, g, b), Emission = e, Glow = glow };
         }
 
+        // ---------- Gold-Skins (Erfolgs-Belohnungen) ----------
+        // Vier Goldtöne, nach der Helligkeit des Originals vergeben (helle Stoffe/Metalle → Hell, dunkle Teile → Altgold),
+        // damit die Flächen lesbar bleiben. Glanz: Ohne Reflection Probes wirkt hohes Metallic dunkel (nur Skybox-Reflexion),
+        // deshalb warme helle Grundfarbe + hohe Smoothness + mäßiges Metallic + leichte Eigenemission (gegen das Absaufen
+        // im Nachtlicht). Glühende Teile (Kristall, Bemalung, Runen, Geisterglut) leuchten warm golden.
+        private enum Au { Hell, Mittel, Dunkel, Alt, Glut }
+
+        private static readonly Color[] GoldTone =
+        {
+            new Color(1.00f, 0.85f, 0.45f), // Hell
+            new Color(0.93f, 0.71f, 0.27f), // Mittel
+            new Color(0.75f, 0.51f, 0.16f), // Dunkel
+            new Color(0.48f, 0.32f, 0.10f), // Altgold
+            new Color(1.00f, 0.84f, 0.42f), // Glut (Grundfarbe der leuchtenden Teile)
+        };
+        private static readonly float[] GoldSmooth = { 0.86f, 0.84f, 0.80f, 0.72f, 0.85f };
+        private const float GoldMetal = 0.5f;
+        private const float GoldSelfGlow = 0.1f; // Eigenemission = Grundfarbe × Faktor
+        private static readonly Color GoldGlowColor = new Color(1f, 0.72f, 0.22f);
+        private const float GoldGlow = 1.8f;
+
+        private static Tint Gold(string src, Au tone)
+        {
+            var c = GoldTone[(int)tone];
+            var t = new Tint { Source = src, Color = c, Smooth = GoldSmooth[(int)tone], Metal = GoldMetal };
+            if (tone == Au.Glut) { t.Emission = GoldGlowColor; t.Glow = GoldGlow; }
+            else { t.Emission = c; t.Glow = GoldSelfGlow; }
+            return t;
+        }
+
         // Farbsätze je Rüstung (Low-Poly-Flat-Look: kräftige, klar getrennte Flächenfarben). Haut/Augen bleiben.
         private static readonly Dictionary<string, Tint[]> Sets = new Dictionary<string, Tint[]>
         {
+            // ---------- Gold (Haut, Augen, Lippen, Brauen, Haare bleiben) ----------
+            { "GoldMagier", new[] {
+                Gold("Mage2_Robe", Au.Mittel), Gold("Mage2_Hat", Au.Mittel), Gold("Mage2_RobeInner", Au.Alt),
+                Gold("Mage2_Violet", Au.Dunkel), Gold("Mage2_Gold", Au.Hell), Gold("Mage2_Belt", Au.Alt),
+                Gold("Mage2_Shoe", Au.Dunkel), Gold("Mage2_Crystal", Au.Glut),
+            } },
+            { "GoldRitter", new[] {
+                Gold("Knight2_Steel", Au.Mittel), Gold("Knight2_SteelDark", Au.Dunkel), Gold("Knight2_Mail", Au.Alt),
+                Gold("Knight2_Blue", Au.Dunkel), Gold("Knight2_Gold", Au.Hell), Gold("Knight2_Leather", Au.Alt),
+                // Sehschlitz bleibt fast schwarz (sonst wirkt der Helm leer)
+                T("Knight2_Slot", 0.10f, 0.07f, 0.03f, 0.4f, 0f),
+            } },
+            { "GoldBogen", new[] {
+                Gold("Archer2_Green", Au.Mittel), Gold("Archer2_GreenDark", Au.Dunkel), Gold("Archer2_Pants", Au.Dunkel),
+                Gold("Archer2_Linen", Au.Hell), Gold("Archer2_Leather", Au.Mittel), Gold("Archer2_LeatherDark", Au.Dunkel),
+                Gold("Archer2_LeatherRim", Au.Hell), Gold("Archer2_Buckle", Au.Hell),
+            } },
+            { "GoldBerserker", new[] {
+                Gold("Hero2_Fur", Au.Mittel), Gold("Berserker2_FurLight", Au.Hell), Gold("Berserker2_FurDark", Au.Dunkel),
+                Gold("Hero2_WarPaint", Au.Glut),
+                Gold("Berserker2_Red", Au.Mittel), Gold("Berserker2_RedDark", Au.Dunkel),
+                Gold("Berserker2_Iron", Au.Hell), Gold("Berserker2_IronDark", Au.Dunkel), Gold("Berserker2_Bronze", Au.Hell),
+                Gold("Berserker2_Leather", Au.Dunkel), Gold("Berserker2_LeatherDark", Au.Alt),
+                Gold("Berserker2_Trousers", Au.Alt), Gold("Berserker2_Ochre", Au.Hell), Gold("Berserker2_Wrap", Au.Mittel),
+                Gold("Berserker2_Sole", Au.Alt), Gold("Hero2_Horn", Au.Hell), Gold("Berserker2_HornTip", Au.Mittel),
+            } },
+            { "GoldSchamane", new[] {
+                Gold("Hero2_ShamanCloth", Au.Mittel), Gold("Shaman2_ClothDark", Au.Dunkel), Gold("Hero2_ShamanPaint", Au.Glut),
+                Gold("Hero2_Fur", Au.Mittel), Gold("Shaman2_FurDark", Au.Dunkel),
+                Gold("Shaman2_Leather", Au.Mittel), Gold("Shaman2_LeatherDark", Au.Alt),
+                Gold("Shaman2_Wrap", Au.Hell), Gold("Shaman2_WrapDark", Au.Dunkel), Gold("Shaman2_Trousers", Au.Dunkel),
+                Gold("Shaman2_Hide", Au.Hell), Gold("Shaman2_Wood", Au.Dunkel),
+                Gold("Hero2_Bone", Au.Hell), Gold("Hero2_Antler", Au.Hell),
+                Gold("Hero2_Feather", Au.Hell), Gold("Shaman2_FeatherDark", Au.Alt),
+            } },
+            // Standardwaffen (W2_*), gemeinsam für alle Gold-Waffen-Prefabs
+            { "GoldWaffe", new[] {
+                Gold("W2_Wood", Au.Mittel), Gold("W2_WoodDark", Au.Dunkel), Gold("W2_StaffCrystal", Au.Glut),
+                Gold("W2_SteelBlade", Au.Hell), Gold("W2_Gold", Au.Hell), Gold("W2_Leather", Au.Alt),
+                Gold("W2_LeatherLight", Au.Mittel), Gold("W2_ShieldBlue", Au.Mittel), Gold("W2_SteelDark", Au.Dunkel),
+                Gold("W2_String", Au.Hell), Gold("W2_FeatherRed", Au.Mittel), Gold("W2_Feather", Au.Hell),
+                Gold("W2_FeatherDark", Au.Alt), Gold("W2_Bronze", Au.Mittel), Gold("W2_AxeBlade", Au.Hell),
+                Gold("W2_AxeRune", Au.Glut), Gold("W2_TotemWood", Au.Mittel), Gold("W2_TotemWoodDark", Au.Dunkel),
+                Gold("W2_SpiritGlow", Au.Glut),
+            } },
+
             // Berserker „Frostwolf“: weißes Fell, eisblaue Bemalung und Stoffe, heller Stahl, hellblondes Haar
             { "Frostwolf", new[] {
                 T("Hero2_Fur", 0.90f, 0.92f, 0.95f), T("Berserker2_FurLight", 0.98f, 0.99f, 1f), T("Berserker2_FurDark", 0.66f, 0.71f, 0.79f),
@@ -642,6 +718,59 @@ namespace ElementalBuddies.EditorTools
             return new ShopItemSO.MaterialSwap { SourceMaterial = srcName, Replacement = m };
         }
 
+        private const string WeaponDir = "Assets/_Game/Models/Characters/Heroes2/Weapons/";
+
+        // Gold-Variante einer Standardwaffe: Instanz des FBX (Ursprung/Achsen/„Grip2“/„FxAnchor“ unverändert), alle Materialien
+        // durch die Gold-Kopien (Satz „GoldWaffe“) ersetzt, optional dezentes Goldglitzern über der Waffe (lokal, ≤ glitter Partikel)
+        private static GameObject GoldWeapon(string model, int glitter)
+        {
+            var src = AssetDatabase.LoadAssetAtPath<GameObject>(WeaponDir + model + ".fbx");
+            if (src == null) { Debug.LogWarning("ShopSetup: Waffe fehlt: " + model); return null; }
+            ShopItemSO.MaterialSwap[] swaps;
+            _swaps.TryGetValue("GoldWaffe", out swaps);
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(src);
+            try
+            {
+                var root = inst.transform;
+                bool any = false;
+                var b = new Bounds();
+                foreach (var r in inst.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    var mats = r.sharedMaterials;
+                    for (int i = 0; i < mats.Length; i++)
+                    {
+                        if (mats[i] == null || swaps == null) continue;
+                        foreach (var s in swaps)
+                            if (s.Replacement != null && mats[i].name == s.SourceMaterial) { mats[i] = s.Replacement; break; }
+                        if (!mats[i].name.StartsWith("GoldWaffe_")) Debug.LogWarning("ShopSetup: kein Gold-Ersatz für " + mats[i].name + " an " + model);
+                    }
+                    r.sharedMaterials = mats;
+                    // Grenzen im Wurzel-Raum (für die Glitzer-Box)
+                    var mf = r.GetComponent<MeshFilter>();
+                    if (mf == null || mf.sharedMesh == null) continue;
+                    var mb = mf.sharedMesh.bounds;
+                    for (int c = 0; c < 8; c++)
+                    {
+                        var corner = mb.center + Vector3.Scale(mb.extents, new Vector3((c & 1) == 0 ? -1 : 1, (c & 2) == 0 ? -1 : 1, (c & 4) == 0 ? -1 : 1));
+                        var p = root.InverseTransformPoint(r.transform.TransformPoint(corner));
+                        if (!any) { b = new Bounds(p, Vector3.zero); any = true; }
+                        else b.Encapsulate(p);
+                    }
+                }
+                if (glitter > 0 && any)
+                {
+                    // Goldglitzern: kleine Sterne funkeln auf der Waffe (lokal → bleiben an der Waffe, keine Spur)
+                    var fx = new GameObject("Fx_GoldGlitter").transform;
+                    fx.SetParent(root, false);
+                    var s = Emitter(fx, "Glitter", StarAdd, glitter * 0.6f, new Vector2(0.6f, 1.0f), new Vector2(0.035f, 0.065f), SunGold, SunWhite, glitter, false);
+                    Box(s, b.size * 0.9f, b.center);
+                    Speed(s, 0.005f, 0.02f); Fade(s, SunWhite, SunGold, 0.25f, 0.5f); Twinkle(s); Spin(s, 60f);
+                }
+                return PrefabUtility.SaveAsPrefabAsset(inst, PrefabDir + "Gold_" + model + ".prefab");
+            }
+            finally { Object.DestroyImmediate(inst); }
+        }
+
         private static Transform FindDeep(Transform t, string name)
         {
             if (t.name == name) return t;
@@ -681,6 +810,14 @@ namespace ElementalBuddies.EditorTools
             p["W2S_StormTotemStaff"] = WithFx("W2S_StormTotemStaff", fx["Storm"], "FxAnchor");
             p["A2S_SpiritWolfMask"] = Model("A2S_SpiritWolfMask");
             p["Fx_SpiritWisps"] = fx["SpiritWisps"]; // als eigenes Zusatzteil am Oberkörper
+            // Gold-Waffen (Standardwaffen in Gold, Erfolgs-Belohnungen); Köcher ohne Glitzern (Rücken)
+            p["Gold_W2_MageStaff"] = GoldWeapon("W2_MageStaff", 8);
+            p["Gold_W2_Sword"] = GoldWeapon("W2_Sword", 8);
+            p["Gold_W2_Shield"] = GoldWeapon("W2_Shield", 6);
+            p["Gold_W2_Bow"] = GoldWeapon("W2_Bow", 8);
+            p["Gold_W2_Quiver"] = GoldWeapon("W2_Quiver", 0);
+            p["Gold_W2_GreatAxe"] = GoldWeapon("W2_GreatAxe", 8);
+            p["Gold_W2_TotemStaff"] = GoldWeapon("W2_TotemStaff", 8);
             return p;
         }
 
@@ -694,7 +831,9 @@ namespace ElementalBuddies.EditorTools
             public ChampionClass Class;
             public ShopSlot Slot;
             public bool Epic;
-            public string Right, Left;
+            public bool Gold;          // Stufe Gold (Erfolgs-Belohnung, NetIndex 3)
+            public string Achievement; // nur für Gold-Items gesetzt; sonst bleibt ShopItemSO.AchievementId unangetastet
+            public string Right, Left, Back;
             public ShopItemSO.AddOn[] AddOns;
         }
 
@@ -707,6 +846,8 @@ namespace ElementalBuddies.EditorTools
         {
             Vector3 pauldron = PauldronRot.eulerAngles;
             Vector3 knightShoulder = new Vector3(0.0032f, 0.2898f, 0.1162f);
+            // Gold-Rüstungen: dezenter Goldschimmer am Oberkörper (wie Sonnenpaladin)
+            var shimmer = new[] { Add(p["Fx_Shimmer"], HumanBodyBones.UpperChest, new Vector3(0f, 0.08f, 0.02f), Vector3.zero) };
             return new List<ItemDef>
             {
                 // ---------- Berserker ----------
@@ -719,6 +860,10 @@ namespace ElementalBuddies.EditorTools
                 new ItemDef { Id = "berserker_emberwarrior", Class = ChampionClass.Berserker, Slot = ShopSlot.Armor, Epic = true, Name = "Glutkrieger",
                     Desc = "Schwarzes Leder, glühende Zeichen und ein Stachelpanzer.", Set = "Glutkrieger",
                     AddOns = new[] { Add(p["A2S_BerserkerPauldron"], HumanBodyBones.RightShoulder, new Vector3(0.0043f, 0.3332f, 0.1529f), pauldron) } },
+                new ItemDef { Id = "berserker_goldweapon", Class = ChampionClass.Berserker, Slot = ShopSlot.Weapon, Gold = true, Achievement = "berserker_gold",
+                    Name = "Goldene Axt", Desc = "Die große Axt, ganz in Gold – mit glühender Goldrune.", Right = "Gold_W2_GreatAxe" },
+                new ItemDef { Id = "berserker_goldarmor", Class = ChampionClass.Berserker, Slot = ShopSlot.Armor, Gold = true, Achievement = "berserker_gold",
+                    Name = "Goldfell", Desc = "Goldenes Fell, goldene Hörner und leuchtende Goldbemalung.", Set = "GoldBerserker", AddOns = shimmer },
                 // ---------- Ritter ----------
                 new ItemDef { Id = "knight_mace", Class = ChampionClass.Knight, Slot = ShopSlot.Weapon, Name = "Streitkolben & Rundschild",
                     Desc = "Schlichter Streitkolben und ein treuer Holzschild.", Right = "W2S_Mace", Left = "W2S_RoundShield" },
@@ -734,6 +879,10 @@ namespace ElementalBuddies.EditorTools
                         Add(p["A2S_KnightPauldron"], HumanBodyBones.LeftShoulder, knightShoulder, pauldron, true),
                         Add(p["Fx_Shimmer"], HumanBodyBones.UpperChest, new Vector3(0f, 0.08f, 0.02f), Vector3.zero),
                     } },
+                new ItemDef { Id = "knight_goldweapon", Class = ChampionClass.Knight, Slot = ShopSlot.Weapon, Gold = true, Achievement = "knight_gold",
+                    Name = "Goldschwert & Goldschild", Desc = "Schwert und Schild aus reinem Gold.", Right = "Gold_W2_Sword", Left = "Gold_W2_Shield" },
+                new ItemDef { Id = "knight_goldarmor", Class = ChampionClass.Knight, Slot = ShopSlot.Armor, Gold = true, Achievement = "knight_gold",
+                    Name = "Goldene Rüstung", Desc = "Vom Helm bis zum Stiefel in glänzendem Gold.", Set = "GoldRitter", AddOns = shimmer },
                 // ---------- Bogenschütze ----------
                 new ItemDef { Id = "archer_longbow", Class = ChampionClass.Archer, Slot = ShopSlot.Weapon, Name = "Langbogen",
                     Desc = "Heller Eibenbogen mit großer Reichweite.", Left = "W2S_Longbow" },
@@ -744,6 +893,10 @@ namespace ElementalBuddies.EditorTools
                 new ItemDef { Id = "archer_shadow", Class = ChampionClass.Archer, Slot = ShopSlot.Armor, Epic = true, Name = "Schattenjäger",
                     Desc = "Violett glühende Säume und ein Umhang aus Schatten.", Set = "Schattenjaeger",
                     AddOns = new[] { Add(p["A2S_ArcherMantle"], HumanBodyBones.UpperChest, new Vector3(0f, 0.175f, 0.002f), new Vector3(1.96f, 0f, 0f)) } },
+                new ItemDef { Id = "archer_goldweapon", Class = ChampionClass.Archer, Slot = ShopSlot.Weapon, Gold = true, Achievement = "archer_gold",
+                    Name = "Goldbogen & Goldköcher", Desc = "Goldener Bogen, goldene Sehne, goldener Köcher.", Left = "Gold_W2_Bow", Back = "Gold_W2_Quiver" },
+                new ItemDef { Id = "archer_goldarmor", Class = ChampionClass.Archer, Slot = ShopSlot.Armor, Gold = true, Achievement = "archer_gold",
+                    Name = "Goldgewand", Desc = "Jägerkleidung in Gold – auffälliger geht es nicht.", Set = "GoldBogen", AddOns = shimmer },
                 // ---------- Magier ----------
                 new ItemDef { Id = "mage_gnarled", Class = ChampionClass.Mage, Slot = ShopSlot.Weapon, Name = "Knorrenstab",
                     Desc = "Knorriges Holz, bemoost und voller alter Magie.", Right = "W2S_GnarledStaff" },
@@ -755,6 +908,10 @@ namespace ElementalBuddies.EditorTools
                     Desc = "Nachtblaue Robe und eine schwebende Sternenkrone.", Set = "Sternenweber",
                     // 6 cm höher als nachgemessen (0,555): schwebt dann sichtbar über der Hutspitze statt sie zu umschließen
                     AddOns = new[] { Add(p["A2S_StarCrown"], HumanBodyBones.Head, new Vector3(0f, 0.615f, -0.1f), Vector3.zero) } },
+                new ItemDef { Id = "mage_goldweapon", Class = ChampionClass.Mage, Slot = ShopSlot.Weapon, Gold = true, Achievement = "mage_gold",
+                    Name = "Goldener Stab", Desc = "Ein goldener Stab mit warm leuchtendem Kristall.", Right = "Gold_W2_MageStaff" },
+                new ItemDef { Id = "mage_goldarmor", Class = ChampionClass.Mage, Slot = ShopSlot.Armor, Gold = true, Achievement = "mage_gold",
+                    Name = "Goldene Robe", Desc = "Robe und Hut aus goldenem Stoff, golden glühender Kristall.", Set = "GoldMagier", AddOns = shimmer },
                 // ---------- Schamane ----------
                 new ItemDef { Id = "shaman_antlerstaff", Class = ChampionClass.Shaman, Slot = ShopSlot.Weapon, Name = "Geweihstab",
                     Desc = "Ein Hirschgeweih auf festem Holz, mit Leder umwickelt.", Right = "W2S_AntlerStaff" },
@@ -768,6 +925,10 @@ namespace ElementalBuddies.EditorTools
                         Add(p["A2S_SpiritWolfMask"], HumanBodyBones.Head, new Vector3(0f, 0.278f, 0.062f), Vector3.zero),
                         Add(p["Fx_SpiritWisps"], HumanBodyBones.UpperChest, new Vector3(0f, 0.12f, 0f), Vector3.zero),
                     } },
+                new ItemDef { Id = "shaman_goldweapon", Class = ChampionClass.Shaman, Slot = ShopSlot.Weapon, Gold = true, Achievement = "shaman_gold",
+                    Name = "Goldenes Totem", Desc = "Der Totemstab in Gold, die Geisterglut leuchtet golden.", Right = "Gold_W2_TotemStaff" },
+                new ItemDef { Id = "shaman_goldarmor", Class = ChampionClass.Shaman, Slot = ShopSlot.Armor, Gold = true, Achievement = "shaman_gold",
+                    Name = "Goldgewand des Schamanen", Desc = "Goldener Umhang, goldenes Fell und leuchtende Goldzeichen.", Set = "GoldSchamane", AddOns = shimmer },
             };
         }
 
@@ -786,14 +947,15 @@ namespace ElementalBuddies.EditorTools
                 it.Id = d.Id;
                 it.Class = d.Class;
                 it.Slot = d.Slot;
-                it.Tier = d.Epic ? ShopTier.Epic : ShopTier.Common;
+                it.Tier = d.Gold ? ShopTier.Gold : d.Epic ? ShopTier.Epic : ShopTier.Common;
                 it.DisplayName = d.Name;
                 it.Description = d.Desc;
-                it.Price = d.Epic ? 800 : 200;
-                it.NetIndex = d.Epic ? 2 : 1;
+                it.Price = d.Gold ? 2000 : d.Epic ? 800 : 200;
+                it.NetIndex = d.Gold ? 3 : d.Epic ? 2 : 1;
+                if (d.Gold) it.AchievementId = d.Achievement;
                 it.RightHand = Weapon(p, d.Right);
                 it.LeftHand = Weapon(p, d.Left);
-                it.Back = new ShopItemSO.WeaponOverride();
+                it.Back = Weapon(p, d.Back);
                 it.Materials = d.Set != null && _swaps.ContainsKey(d.Set) ? _swaps[d.Set] : new ShopItemSO.MaterialSwap[0];
                 it.AddOns = d.AddOns ?? new ShopItemSO.AddOn[0];
                 var icon = AssetDatabase.LoadAssetAtPath<Sprite>(IconDir + d.Id + ".png");

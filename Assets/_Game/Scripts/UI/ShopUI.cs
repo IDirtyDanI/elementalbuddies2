@@ -15,6 +15,8 @@ namespace ElementalBuddies
     //  - Reiter je Champion (auch gesperrte – Ausrüsten ist erlaubt), Bereiche Waffen/Rüstung mit Karten (Icon, Name, Stufe,
     //    Preis, Kurztext, Knopf „Holen“ / „Ausrüsten“ / „Ausgerüstet“). Karte anklicken/antippen = Anprobe auf der Bühne
     //    (MenuChampionStage.PreviewSkin, die andere Kategorie bleibt wie ausgerüstet).
+    //  - Skins mit Erfolg (ShopItemSO.AchievementId), dessen Erfolg fehlt: abgedunkeltes Icon mit Schloss, statt Kurztext
+    //    „Erfolg „<Titel>“: <Bedingung>“, Knopf „Gesperrt“ (deaktiviert). Anprobe bleibt möglich.
     //  - Pro Klasse + Slot gibt es immer eine Standard-Karte (aus dem Katalog oder synthetisch → ShopInventory.Unequip).
     //  - Ohne Katalog (Resources/ShopCatalog fehlt) nur Standard-Karten und ein Hinweis.
     // Bedienung: Esc / Android-Zurück / Gamepad B schließt, Q/E, ←/→, A/D, 1–5 bzw. LB/RB wechseln den Reiter.
@@ -672,7 +674,7 @@ namespace ElementalBuddies
             }
 
             // Guthaben
-            _balance.text = ShopInventory.FreeMode ? "Alles gratis\n<size=80%>(Testphase)</size>"
+            _balance.text = ShopInventory.FreeMode ? "Skins über Erfolge\n<size=80%>freischalten</size>"
                                                    : "Edelsteine\n<b>" + ShopInventory.Gems + "</b>";
             _balance.richText = true;
 
@@ -719,7 +721,7 @@ namespace ElementalBuddies
             grid.startAxis = GridLayoutGroup.Axis.Horizontal;
             _cards.Add(gridRt.gameObject);
 
-            // Standard zuerst (aus dem Katalog oder synthetisch), dann nach Stufe/Preis
+            // Standard zuerst (aus dem Katalog oder synthetisch), dann nach Stufe/Preis (Gold = höchste Stufe → ans Ende)
             var items = ShopCatalogSO.ItemsOf(_cls, slot);
             ShopItemSO standard = null;
             foreach (var it in items) if (it != null && it.IsStandard) { standard = it; break; }
@@ -740,7 +742,10 @@ namespace ElementalBuddies
             switch (t)
             {
                 case ShopTier.Common: return new Color(0.27f, 0.58f, 0.36f);   // Günstig: grün
-                case ShopTier.Epic: return new Color(0.84f, 0.6f, 0.14f);      // Edel: gold
+                // Edel: violett (seit den Gold-Skins 2026-12-08; vorher orange-gold, das neben „Gold“ verwechselbar wäre –
+                // Violett ist zudem die übliche Farbe für seltene Stufen)
+                case ShopTier.Epic: return new Color(0.53f, 0.3f, 0.7f);
+                case ShopTier.Gold: return new Color(0.9f, 0.69f, 0.08f);      // Gold: kräftiges, helles Gold
                 default: return new Color(0.52f, 0.5f, 0.47f);                 // Standard: grau
             }
         }
@@ -756,6 +761,8 @@ namespace ElementalBuddies
         {
             ShopTier tier = isStandard ? ShopTier.Standard : item.Tier;
             bool owned = isStandard || ShopInventory.IsOwned(item);
+            bool achLocked = !isStandard && ShopInventory.IsAchievementLocked(item);
+            var ach = achLocked ? ShopInventory.UnlockAchievement(item) : null;
             bool equipped = isStandard ? ShopInventory.GetEquipped(_cls, slot) == null : ShopInventory.IsEquipped(item);
             bool trying = IsTrying(slot, item, isStandard);
 
@@ -802,6 +809,7 @@ namespace ElementalBuddies
                 iimg.sprite = icon;
                 iimg.preserveAspect = true;
                 iimg.raycastTarget = false;
+                if (achLocked) iimg.color = _menu.LockedIconTint; // abgedunkelt bis zum Erfolg
             }
             else
             {
@@ -809,6 +817,17 @@ namespace ElementalBuddies
                 string n = item != null && !string.IsNullOrEmpty(item.DisplayName) ? item.DisplayName : "?";
                 var ph = Text(disc, "Placeholder", n.Substring(0, 1).ToUpperInvariant(), _titleFont, 64f, Ink, TextAlignmentOptions.Center);
                 Stretch(ph.rectTransform);
+            }
+
+            // Schloss (Skin-Erfolg fehlt)
+            if (achLocked && _lockSprite != null)
+            {
+                var lk = NewRect("Lock", disc);
+                Place(lk, new Vector2(1f, 0f), new Vector2(6f, -4f), new Vector2(54f, 54f), new Vector2(1f, 0f));
+                var limg2 = lk.gameObject.AddComponent<Image>();
+                limg2.sprite = _lockSprite;
+                limg2.preserveAspect = true;
+                limg2.raycastTarget = false;
             }
 
             // Name
@@ -823,11 +842,19 @@ namespace ElementalBuddies
             // Kurztext
             string desc = item != null && !string.IsNullOrEmpty(item.Description) ? item.Description
                         : "Die Grundausrüstung – immer verfügbar.";
+            if (achLocked)
+            {
+                // Statt Kurztext: wie man den Skin bekommt
+                string cond = ach != null ? AchievementDatabaseSO.GetConditionText(ach) : "";
+                desc = "<color=#" + ColorUtility.ToHtmlStringRGB(_menu.LockedTextColor) + ">Erfolg „"
+                     + (ach != null ? ach.Title : item.AchievementId) + "“" + (cond.Length > 0 ? ":</color> " + cond : "</color>");
+            }
             var dt = Text(card, "Desc", desc, _bodyFont, 20f, Soft, TextAlignmentOptions.Top);
+            dt.richText = true;
             dt.textWrappingMode = TextWrappingModes.Normal;
             dt.overflowMode = TextOverflowModes.Ellipsis;
             dt.enableAutoSizing = true;
-            dt.fontSizeMin = 16f;
+            dt.fontSizeMin = achLocked ? 14f : 16f;
             dt.fontSizeMax = 20f;
             float descH = CardH - 230f - 40f - ButtonH - 26f;
             Place(dt.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -228f), new Vector2(CardW - 44f, descH), new Vector2(0.5f, 1f));
@@ -837,6 +864,7 @@ namespace ElementalBuddies
             Color priceColor = Soft;
             if (isStandard) price = "Grundausrüstung";
             else if (owned) price = "Im Besitz";
+            else if (achLocked) price = "Erfolgsbelohnung";
             else if (ShopInventory.FreeMode) { price = "Gratis"; priceColor = FreeColor; }
             else price = item.Price + " Edelsteine";
             var pt = Text(card, "Price", price, _boldFont, 23f, priceColor, TextAlignmentOptions.Center);
@@ -860,6 +888,14 @@ namespace ElementalBuddies
                     else ShopInventory.Equip(item);
                     GameAudio.Play(SfxId.UiClick);
                 });
+            }
+            else if (achLocked)
+            {
+                // Nur über den Erfolg – Anprobe per Antippen der Karte bleibt erlaubt
+                b = CloneButton(_menu.SettingsButton, card, "Action", "Gesperrt", null);
+                b.interactable = false;
+                var l = b.GetComponentInChildren<TextMeshProUGUI>(true);
+                if (l != null) l.color = new Color(_menu.LockedNameColor.r, _menu.LockedNameColor.g, _menu.LockedNameColor.b, 0.85f);
             }
             else
             {

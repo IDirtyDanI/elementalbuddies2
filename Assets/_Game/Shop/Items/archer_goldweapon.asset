@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 811417d07595845e49d48e75c3c8703e, type: 3}
+  m_Name: archer_goldweapon
+  m_EditorClassIdentifier: Assembly-CSharp::ElementalBuddies.ShopItemSO
+  Id: archer_goldweapon
+  Class: 2
+  Slot: 0
+  Tier: 3
+  DisplayName: "Goldbogen & Goldk\xF6cher"
+  Description: "Goldener Bogen, goldene Sehne, goldener K\xF6cher."
+  Price: 2000
+  AchievementId: archer_gold
+  Icon: {fileID: 21300000, guid: bc3b35183cbfd417d99e5c3812ac0990, type: 3}
+  NetIndex: 3
+  RightHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  LeftHand:
+    Prefab: {fileID: 2216253232799300780, guid: 3110659402e3a4321a87428225919bf8, type: 3}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Back:
+    Prefab: {fileID: 3825741552408911636, guid: b213ed1b44380467c8ed7e661e21a4d9, type: 3}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Materials: []
+  AddOns: []

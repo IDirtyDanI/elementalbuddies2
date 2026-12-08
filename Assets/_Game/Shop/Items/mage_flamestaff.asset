@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Flammenstab
   Description: Auf seiner Spitze brennt eine Kugel, die nie erlischt.
   Price: 800
+  AchievementId: mage_bosses
   Icon: {fileID: 21300000, guid: d9d2ebc6da09a49b0b52fa60125b8b16, type: 3}
   NetIndex: 2
   RightHand:

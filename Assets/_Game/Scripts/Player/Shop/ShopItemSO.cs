@@ -5,8 +5,8 @@ namespace ElementalBuddies
     // Ausrüstungsplatz eines Shop-Items
     public enum ShopSlot { Weapon = 0, Armor = 1 }
 
-    // Stufe (Anzeige „Standard“ / „Günstig“ / „Edel“)
-    public enum ShopTier { Standard = 0, Common = 1, Epic = 2 }
+    // Stufe (Anzeige „Standard“ / „Günstig“ / „Edel“ / „Gold“)
+    public enum ShopTier { Standard = 0, Common = 1, Epic = 2, Gold = 3 }
 
     // Ein kosmetisches Item im Skin-Shop (Waffe oder Rüstung einer Champion-Klasse). Angewendet von ChampionSkin.
     // Effekte (Partikel, Licht …) stecken als Kinder in den Waffen-/Zusatzteil-Prefabs.
@@ -57,6 +57,8 @@ namespace ElementalBuddies
         [TextArea] public string Description;
         [Tooltip("Preis in Edelsteinen (künftig; derzeit ist alles gratis, ShopInventory.FreeMode).")]
         public int Price;
+        [Tooltip("Erfolg, der das Item freischaltet (AchievementDefinition.Id); leer = nur über Kauf/Besitz. Erreicht auf beliebiger Stufe = besessen.")]
+        public string AchievementId;
         public Sprite Icon;
         [Tooltip("1..15, eindeutig je Klasse + Slot (Netz-Übertragung); 0 = Standard.")]
         [Range(0, ShopRules.MaxNetIndex)] public int NetIndex = 1;
@@ -80,6 +82,7 @@ namespace ElementalBuddies
             {
                 case ShopTier.Common: return "Günstig";
                 case ShopTier.Epic: return "Edel";
+                case ShopTier.Gold: return "Gold";
                 default: return "Standard";
             }
         }

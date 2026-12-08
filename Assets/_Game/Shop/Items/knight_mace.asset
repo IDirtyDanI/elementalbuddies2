@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Streitkolben & Rundschild
   Description: Schlichter Streitkolben und ein treuer Holzschild.
   Price: 200
+  AchievementId: knight_guard
   Icon: {fileID: 21300000, guid: a3da76cb776c642a2bd3047159efad94, type: 3}
   NetIndex: 1
   RightHand:

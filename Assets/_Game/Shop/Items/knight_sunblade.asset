@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Sonnenklinge
   Description: Goldschwert und Sonnenschild, umtanzt von Lichtfunken.
   Price: 800
+  AchievementId: knight_bosses
   Icon: {fileID: 21300000, guid: dc7df91bfd14247c78661f28ba5c24b6, type: 3}
   NetIndex: 2
   RightHand:

@@ -6,8 +6,10 @@ namespace ElementalBuddies
 {
     // Besitz und Ausrüstung der Shop-Items (lokal, PlayerPrefs):
     //   „Shop.Owned“ = kommagetrennte Ids, „Shop.Equip.<Klasse>.<Slot>“ = Id des ausgerüsteten Items (fehlt = Standard).
-    // Standard-Items sind immer besessen. Acquire ist derzeit gratis (FreeMode); die spätere Währung (Edelsteine) wird
-    // nur hier über ShopRules.CanAcquire/BalanceAfter eingehängt. Netz: LocalLoadout → NetPlayer.Loadout.
+    // Standard-Items sind immer besessen. Items mit AchievementId (Skin-Erfolge) gehören einem, sobald der Erfolg auf
+    // beliebiger Stufe erreicht ist; vorher sind sie gesperrt (kein „Holen“). Alter Besitz in „Shop.Owned“ bleibt gültig.
+    // Acquire ist sonst derzeit gratis (FreeMode); die spätere Währung (Edelsteine) wird nur hier über
+    // ShopRules.CanAcquire/BalanceAfter eingehängt. Netz: LocalLoadout → NetPlayer.Loadout.
     public static class ShopInventory
     {
         public const string OwnedKey = "Shop.Owned";
@@ -24,12 +26,16 @@ namespace ElementalBuddies
 
         private static readonly List<string> _owned = new List<string>();
         private static bool _loaded;
+        private static bool _hooked;
+        private static string _achievementOwnedSig = "";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _owned.Clear();
             _loaded = false;
+            _hooked = false;
+            _achievementOwnedSig = "";
             Changed = null;
             FreeMode = true;
             Gems = 0;
@@ -37,11 +43,51 @@ namespace ElementalBuddies
 
         private static void EnsureLoaded()
         {
+            if (!_hooked)
+            {
+                // Erfolge ändern den Besitz der Skin-Items → Shop/Bühne/Netz aktualisieren (nur bei echter Änderung)
+                _hooked = true;
+                Progression.OnProgressChanged -= HandleProgressChanged;
+                Progression.OnProgressChanged += HandleProgressChanged;
+                _achievementOwnedSig = AchievementOwnedSignature();
+            }
             if (_loaded) return;
             _loaded = true;
             _owned.Clear();
             _owned.AddRange(ShopRules.ParseIds(PlayerPrefs.GetString(OwnedKey, "")));
         }
+
+        // Ids der über Erfolge besessenen Items (Vergleichswert, ob sich etwas geändert hat)
+        private static string AchievementOwnedSignature()
+        {
+            var cat = ShopCatalogSO.Instance;
+            if (cat == null) return "";
+            var sb = new System.Text.StringBuilder();
+            foreach (var it in cat.Items)
+                if (it != null && IsAchievementReached(it)) sb.Append(it.Id).Append(',');
+            return sb.ToString();
+        }
+
+        private static void HandleProgressChanged()
+        {
+            string sig = AchievementOwnedSignature();
+            if (sig == _achievementOwnedSig) return;
+            _achievementOwnedSig = sig;
+            Changed?.Invoke();
+        }
+
+        // Erfolg des Items (auf beliebiger Stufe) erreicht? false ohne AchievementId
+        public static bool IsAchievementReached(ShopItemSO item) =>
+            item != null && !string.IsNullOrEmpty(item.AchievementId) && Progression.AchievedRank(item.AchievementId) > 0;
+
+        // Durch einen noch fehlenden Erfolg gesperrt (Shop: „Gesperrt“ statt „Holen“)?
+        public static bool IsAchievementLocked(ShopItemSO item) =>
+            item != null && AchievementRules.IsAchievementLocked(item.AchievementId, IsOwned(item));
+
+        // Erfolg, der das Item freischaltet (null ohne AchievementId oder Datenbank)
+        public static AchievementDefinition UnlockAchievement(ShopItemSO item) =>
+            item != null && !string.IsNullOrEmpty(item.AchievementId) && AchievementDatabaseSO.Instance != null
+                ? AchievementDatabaseSO.Instance.Find(item.AchievementId) : null;
 
         public static string EquipKey(ChampionClass cls, ShopSlot slot) => EquipPrefix + cls + "." + slot;
 
@@ -50,13 +96,16 @@ namespace ElementalBuddies
             if (item == null) return false;
             if (item.IsStandard) return true;
             EnsureLoaded();
-            return !string.IsNullOrEmpty(item.Id) && _owned.Contains(item.Id);
+            bool inList = !string.IsNullOrEmpty(item.Id) && _owned.Contains(item.Id);
+            return AchievementRules.IsOwned(false, inList, item.AchievementId, !inList && IsAchievementReached(item));
         }
 
         public static bool CanAcquire(ShopItemSO item)
         {
             if (item == null || string.IsNullOrEmpty(item.Id)) return false;
-            return IsOwned(item) || ShopRules.CanAcquire(item.Price, Gems, FreeMode);
+            if (IsOwned(item)) return true;
+            if (IsAchievementLocked(item)) return false; // nur über den Erfolg
+            return ShopRules.CanAcquire(item.Price, Gems, FreeMode);
         }
 
         // Item erwerben (derzeit gratis). true = besessen (auch wenn schon vorher)
@@ -64,6 +113,7 @@ namespace ElementalBuddies
         {
             if (item == null || string.IsNullOrEmpty(item.Id)) return false;
             if (IsOwned(item)) return true;
+            if (IsAchievementLocked(item)) return false; // nur über den Erfolg
             if (!ShopRules.CanAcquire(item.Price, Gems, FreeMode)) return false;
             Gems = ShopRules.BalanceAfter(item.Price, Gems, FreeMode);
             _owned.Add(item.Id);

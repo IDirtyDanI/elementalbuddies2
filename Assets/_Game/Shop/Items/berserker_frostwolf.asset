@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Frostwolf
   Description: "Wei\xDFes Wolfsfell und eisblaue Kriegsbemalung aus dem Norden."
   Price: 200
+  AchievementId: berserker_skulls
   Icon: {fileID: 21300000, guid: 197d043ddfccd41e0a7f2737d2a2e53d, type: 3}
   NetIndex: 1
   RightHand:

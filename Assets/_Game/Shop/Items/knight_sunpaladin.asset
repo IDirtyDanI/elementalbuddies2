@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Sonnenpaladin
   Description: "Goldr\xFCstung, Federbusch und Sonnen-Schulterplatten."
   Price: 800
+  AchievementId: knight_dawn
   Icon: {fileID: 21300000, guid: 6999b48a212ef40e687b1a30d276dc95, type: 3}
   NetIndex: 2
   RightHand:

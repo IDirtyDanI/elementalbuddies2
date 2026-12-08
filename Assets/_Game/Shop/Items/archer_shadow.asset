@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: "Schattenj\xE4ger"
   Description: "Violett gl\xFChende S\xE4ume und ein Umhang aus Schatten."
   Price: 800
+  AchievementId: archer_dawn
   Icon: {fileID: 21300000, guid: 6602203b41cd74583a0bb1d9823aa2a0, type: 3}
   NetIndex: 2
   RightHand:

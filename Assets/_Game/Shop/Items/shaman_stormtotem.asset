@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Sturmtotem
   Description: "\xDCber der Spitze schwebt ein Blitzstein, der knisternd Funken spr\xFCht."
   Price: 800
+  AchievementId: shaman_elements
   Icon: {fileID: 21300000, guid: 19d9d77a7137847af82dd8b5c76db3c9, type: 3}
   NetIndex: 2
   RightHand:

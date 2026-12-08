@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Glutkrieger
   Description: "Schwarzes Leder, gl\xFChende Zeichen und ein Stachelpanzer."
   Price: 800
+  AchievementId: berserker_dawn
   Icon: {fileID: 21300000, guid: 7d551ee341974437c89e6f3f2dd77958, type: 3}
   NetIndex: 2
   RightHand:

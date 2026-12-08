@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Frostbogen
   Description: Aus ewigem Eis geschliffen, die Sehne leuchtet kalt.
   Price: 800
+  AchievementId: archer_ranger
   Icon: {fileID: 21300000, guid: 33cca3fbcb6f1445c96ca400953a6a21, type: 3}
   NetIndex: 2
   RightHand:

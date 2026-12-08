@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 811417d07595845e49d48e75c3c8703e, type: 3}
+  m_Name: archer_goldarmor
+  m_EditorClassIdentifier: Assembly-CSharp::ElementalBuddies.ShopItemSO
+  Id: archer_goldarmor
+  Class: 2
+  Slot: 1
+  Tier: 3
+  DisplayName: Goldgewand
+  Description: "J\xE4gerkleidung in Gold \u2013 auff\xE4lliger geht es nicht."
+  Price: 2000
+  AchievementId: archer_gold
+  Icon: {fileID: 21300000, guid: bdc415e0ba0bc4909b13d0d9eb110546, type: 3}
+  NetIndex: 3
+  RightHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  LeftHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Back:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Materials:
+  - SourceMaterial: Archer2_Green
+    Replacement: {fileID: 2100000, guid: 5a796916883954967b496d2a69f53226, type: 2}
+  - SourceMaterial: Archer2_GreenDark
+    Replacement: {fileID: 2100000, guid: bad62ab5810164459b6aa35038141838, type: 2}
+  - SourceMaterial: Archer2_Pants
+    Replacement: {fileID: 2100000, guid: 4ad71b551efa64195a3a3073dd783b2d, type: 2}
+  - SourceMaterial: Archer2_Linen
+    Replacement: {fileID: 2100000, guid: e892fffdf6c9e48309a7b3d6f939c2a9, type: 2}
+  - SourceMaterial: Archer2_Leather
+    Replacement: {fileID: 2100000, guid: 00b48600f114e4e62b26ea36ee99501b, type: 2}
+  - SourceMaterial: Archer2_LeatherDark
+    Replacement: {fileID: 2100000, guid: d4d09e1a7d1c7469d9d98a4013040f96, type: 2}
+  - SourceMaterial: Archer2_LeatherRim
+    Replacement: {fileID: 2100000, guid: 38528f6de0d9446c9962918e24977ba1, type: 2}
+  - SourceMaterial: Archer2_Buckle
+    Replacement: {fileID: 2100000, guid: 9566b1db2cf0d4a95a93748c55f1220a, type: 2}
+  AddOns:
+  - Prefab: {fileID: 5568165198044020897, guid: 95739de951e9b4eec994fdb8de5aee89, type: 3}
+    Bone: 54
+    LocalPosition: {x: 0, y: 0.08, z: 0.02}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Mirror: 0

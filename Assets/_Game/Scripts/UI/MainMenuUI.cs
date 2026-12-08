@@ -1234,16 +1234,51 @@ namespace ElementalBuddies
             if (AchievementRowTemplate == null || AchievementsContent == null) return;
 
             var db = AchievementDatabaseSO.Instance;
-            foreach (var a in all)
+            // Abschnitte: Allgemein (ohne Champion), dann je Champion (Skin-Erfolge); innerhalb Reihenfolge der Datenbank
+            for (int section = -1; section < GameSession.ChampionCount; section++)
             {
-                if (a == null) continue;
-                var row = Instantiate(AchievementRowTemplate, AchievementsContent);
-                row.name = "Achievement_" + a.Id;
-                row.SetActive(true);
-                _achievementRows.Add(row);
-                FillAchievementRow(row, a, db, rank);
+                bool headerDone = false;
+                foreach (var a in all)
+                {
+                    if (a == null || (a.Champion < 0 ? -1 : a.Champion) != section) continue;
+                    if (!headerDone)
+                    {
+                        headerDone = true;
+                        AddAchievementHeader(section < 0 ? "Allgemein" : AchievementDatabaseSO.ChampionName(section));
+                    }
+                    var row = Instantiate(AchievementRowTemplate, AchievementsContent);
+                    row.name = "Achievement_" + a.Id;
+                    row.SetActive(true);
+                    _achievementRows.Add(row);
+                    FillAchievementRow(row, a, db, rank);
+                }
             }
             if (Application.isPlaying) Canvas.ForceUpdateCanvases();
+        }
+
+        // Abschnitts-Überschrift der Erfolge-Liste (zur Laufzeit, Schrift wie der Titel einer Zeile)
+        private void AddAchievementHeader(string text)
+        {
+            var go = new GameObject("Section_" + text, typeof(RectTransform));
+            go.transform.SetParent(AchievementsContent, false);
+            var tmp = go.AddComponent<TextMeshProUGUI>();
+            var src = AchievementRowTemplate != null ? FindChild<TextMeshProUGUI>(AchievementRowTemplate.transform, "Title") : null;
+            if (src != null)
+            {
+                tmp.font = src.font;
+                tmp.color = src.color;
+                tmp.fontSize = src.fontSize * 1.25f;
+            }
+            else tmp.fontSize = 40f;
+            tmp.text = text;
+            tmp.alignment = TextAlignmentOptions.BottomLeft;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.raycastTarget = false;
+            tmp.margin = new Vector4(12f, 0f, 0f, 4f);
+            var le = go.AddComponent<LayoutElement>();
+            le.preferredHeight = Mathf.Max(56f, tmp.fontSize * 1.5f);
+            le.minHeight = le.preferredHeight;
+            _achievementRows.Add(go);
         }
 
         // Zeile für die Stufe rank: Status/Fortschritt der Stufe, Marker L/N/S für alle Stufen
@@ -1262,8 +1297,9 @@ namespace ElementalBuddies
             var icon = FindChild<Image>(t, "MedalIcon");
             if (icon != null)
             {
-                icon.sprite = a.Icon;
-                icon.enabled = a.Icon != null;
+                var ms = AchievementDatabaseSO.DisplayIcon(a); // ohne eigenes Icon: Icon des Belohnungs-Skins
+                icon.sprite = ms;
+                icon.enabled = ms != null;
                 icon.color = done ? Color.white : LockedIconTint;
             }
             var frame = FindChild<Image>(t, "MedalFrame");
@@ -1303,7 +1339,15 @@ namespace ElementalBuddies
             var rIcon = FindChild<Image>(t, "RewardIcon");
             Sprite rs;
             string rLabel, rName;
-            if (a.IsTrophy)
+            string skin = ShopCatalogSO.RewardName(a.Id);
+            if (skin.Length > 0)
+            {
+                // Skin-Erfolg: Belohnung = Shop-Item(s), z. B. "Goldener Stab + Goldene Robe"
+                rs = ShopCatalogSO.RewardIcon(a.Id);
+                rLabel = "Belohnung (Skin)";
+                rName = skin;
+            }
+            else if (a.IsTrophy)
             {
                 rs = db != null ? db.TrophyIcon : null;
                 rLabel = "Belohnung";

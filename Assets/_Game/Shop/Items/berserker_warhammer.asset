@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Kriegshammer
   Description: "Ein wuchtiger Zweihandhammer, der Schilde zertr\xFCmmert."
   Price: 200
+  AchievementId: berserker_frenzy
   Icon: {fileID: 21300000, guid: ebcfa1b04041b439f9fc5fea99a9f55c, type: 3}
   NetIndex: 1
   RightHand:

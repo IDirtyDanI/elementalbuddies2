@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Langbogen
   Description: "Heller Eibenbogen mit gro\xDFer Reichweite."
   Price: 200
+  AchievementId: archer_eagle
   Icon: {fileID: 21300000, guid: cad6060f4e93643cda55998642d2a0ad, type: 3}
   NetIndex: 1
   RightHand:

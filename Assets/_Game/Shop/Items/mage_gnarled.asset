@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Knorrenstab
   Description: Knorriges Holz, bemoost und voller alter Magie.
   Price: 200
+  AchievementId: mage_apprentice
   Icon: {fileID: 21300000, guid: 59a593f62522d4e7cb0ba6fedb334f44, type: 3}
   NetIndex: 1
   RightHand:

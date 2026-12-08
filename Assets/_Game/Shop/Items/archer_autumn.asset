@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: "Herbstj\xE4ger"
   Description: Rostrot und Senfgelb wie das Laub im Oktober.
   Price: 200
+  AchievementId: archer_loot
   Icon: {fileID: 21300000, guid: e2dbbf1487030469eaccb314e9f1e2c7, type: 3}
   NetIndex: 1
   RightHand:

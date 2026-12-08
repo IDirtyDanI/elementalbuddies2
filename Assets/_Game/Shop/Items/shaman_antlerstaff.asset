@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Geweihstab
   Description: Ein Hirschgeweih auf festem Holz, mit Leder umwickelt.
   Price: 200
+  AchievementId: shaman_ancestors
   Icon: {fileID: 21300000, guid: c01b308a747f74a679251ac41754c964, type: 3}
   NetIndex: 1
   RightHand:

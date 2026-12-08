@@ -186,6 +186,15 @@ namespace ElementalBuddies
             Refresh();
         }
 
+        // Voraussetzungen (Requires) auf beliebiger Stufe erreicht?
+        private static bool RequiresMet(AchievementDefinition a)
+        {
+            if (a.Requires == null) return true;
+            foreach (var id in a.Requires)
+                if (!string.IsNullOrEmpty(id) && Progression.AchievedRank(id) <= 0) return false;
+            return true;
+        }
+
         // Nächstliegender offener Erfolg auf der gewählten Stufe: größter Fortschrittsanteil, bei Gleichstand Reihenfolge
         public static AchievementDefinition NextGoal(out int cur, out int target)
         {
@@ -196,6 +205,8 @@ namespace ElementalBuddies
             foreach (var a in Progression.All)
             {
                 if (a == null || Progression.IsAchieved(a, 0)) continue;
+                // Gold-Erfolge u. Ä.: auf dieser Stufe nicht erreichbar bzw. Voraussetzungen fehlen → kein „nächstes Ziel“
+                if (a.MinRank > Progression.CurrentRank || !RequiresMet(a)) continue;
                 Progression.GetProgress(a, out int c, out int t, 0);
                 // Ziel schon erfüllt, Vergabe erst im Spiel (keine rückwirkende Vergabe) – nur nehmen, wenn sonst nichts offen ist
                 // (z. B. neuer Erfolg „Blutdurst“ bei Spielern, die Welle 15 schon erreicht haben: sonst stünde dort fälschlich „Alle Erfolge erreicht“)
@@ -213,7 +224,9 @@ namespace ElementalBuddies
             var goal = NextGoal(out int cur, out int target);
             if (goal != null)
             {
-                string reward = goal.IsTrophy ? "" : $"  <color=#7a5a1c>→ {Progression.GetUnlockName(goal.Unlock)}</color>";
+                string skin = ShopCatalogSO.RewardName(goal.Id);
+                string reward = skin.Length > 0 ? $"  <color=#7a5a1c>→ Skin {skin}</color>"
+                              : goal.IsTrophy ? "" : $"  <color=#7a5a1c>→ {Progression.GetUnlockName(goal.Unlock)}</color>";
                 _goalText.text = $"<b>Nächstes Ziel:</b> {goal.Title} – {AchievementDatabaseSO.GetGoalText(goal)}{reward}";
                 _goalFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(target > 0 ? cur / (float)target : 0f), 1f);
                 _goalProgress.text = $"{cur} / {target}";

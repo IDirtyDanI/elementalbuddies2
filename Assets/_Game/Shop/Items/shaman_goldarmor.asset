@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 811417d07595845e49d48e75c3c8703e, type: 3}
+  m_Name: shaman_goldarmor
+  m_EditorClassIdentifier: Assembly-CSharp::ElementalBuddies.ShopItemSO
+  Id: shaman_goldarmor
+  Class: 4
+  Slot: 1
+  Tier: 3
+  DisplayName: Goldgewand des Schamanen
+  Description: Goldener Umhang, goldenes Fell und leuchtende Goldzeichen.
+  Price: 2000
+  AchievementId: shaman_gold
+  Icon: {fileID: 21300000, guid: 4fc5bb68164e144798f00bc676c6877c, type: 3}
+  NetIndex: 3
+  RightHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  LeftHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Back:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Materials:
+  - SourceMaterial: Hero2_ShamanCloth
+    Replacement: {fileID: 2100000, guid: d11d21ad2d1db4886a676d96b2fb0e1b, type: 2}
+  - SourceMaterial: Shaman2_ClothDark
+    Replacement: {fileID: 2100000, guid: 74f0ed5210a5146c392fc7ea798d686e, type: 2}
+  - SourceMaterial: Hero2_ShamanPaint
+    Replacement: {fileID: 2100000, guid: b632f3723c4ea4cdc968ebf123248641, type: 2}
+  - SourceMaterial: Hero2_Fur
+    Replacement: {fileID: 2100000, guid: 418ba38d148af4be68c92018b45f1f69, type: 2}
+  - SourceMaterial: Shaman2_FurDark
+    Replacement: {fileID: 2100000, guid: e96513ef612c948d0ae248cb25606989, type: 2}
+  - SourceMaterial: Shaman2_Leather
+    Replacement: {fileID: 2100000, guid: f481643d78a0845509be7b994213e5ae, type: 2}
+  - SourceMaterial: Shaman2_LeatherDark
+    Replacement: {fileID: 2100000, guid: f09e4dea6ea12455687fdd4312dc4949, type: 2}
+  - SourceMaterial: Shaman2_Wrap
+    Replacement: {fileID: 2100000, guid: e055cb7c358b64fbe95be76f637c05a5, type: 2}
+  - SourceMaterial: Shaman2_WrapDark
+    Replacement: {fileID: 2100000, guid: ce8b41be32646405089cc209f5dc81ca, type: 2}
+  - SourceMaterial: Shaman2_Trousers
+    Replacement: {fileID: 2100000, guid: 47317ad62ff1d445ab29220d51997ac6, type: 2}
+  - SourceMaterial: Shaman2_Hide
+    Replacement: {fileID: 2100000, guid: a874cd9f0619642fea00db066aeea185, type: 2}
+  - SourceMaterial: Shaman2_Wood
+    Replacement: {fileID: 2100000, guid: 8ebd8141357ae449a9046565817751be, type: 2}
+  - SourceMaterial: Hero2_Bone
+    Replacement: {fileID: 2100000, guid: 72cc4529d04a649b3960fe4193bb8be4, type: 2}
+  - SourceMaterial: Hero2_Antler
+    Replacement: {fileID: 2100000, guid: 68114fa40e2be49e38e2d48e77919263, type: 2}
+  - SourceMaterial: Hero2_Feather
+    Replacement: {fileID: 2100000, guid: a625a1a8ec90e4db6adb5f30ebf04ca1, type: 2}
+  - SourceMaterial: Shaman2_FeatherDark
+    Replacement: {fileID: 2100000, guid: 6f1206452a8b44611a55fa971d7b20ed, type: 2}
+  AddOns:
+  - Prefab: {fileID: 5568165198044020897, guid: 95739de951e9b4eec994fdb8de5aee89, type: 3}
+    Bone: 54
+    LocalPosition: {x: 0, y: 0.08, z: 0.02}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Mirror: 0

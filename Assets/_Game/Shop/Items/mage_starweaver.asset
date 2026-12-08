@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Sternenweber
   Description: Nachtblaue Robe und eine schwebende Sternenkrone.
   Price: 800
+  AchievementId: mage_dawn
   Icon: {fileID: 21300000, guid: 72cc49b5d9f434b3d819e22783b66033, type: 3}
   NetIndex: 2
   RightHand:

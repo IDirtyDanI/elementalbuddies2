@@ -24,6 +24,7 @@ namespace ElementalBuddies
         public const string RetroDoneKey = "ach_retro_done";          // veraltet (frühere rückwirkende Vergabe), wird nur noch gelöscht
         public const string BestWaveKey = "BestWave";                 // Schlüssel aus GameManager (nur lesen!)
         public const string AchBestWaveKey = "ach_progress_best_wave"; // + "_<Rang>": beste Welle ohne Cheats auf dieser Stufe (Fortschritt der Wellen-Erfolge)
+        public const string AchWavePrefix = "ach_progress_wave_";      // + "<Id>_<Rang>": beste Welle eines gebundenen Wellen-Erfolgs (Skin-Erfolge, nur wenn geprüft)
 
         // Stufen-Ränge (Leicht < Normal < Schwer)
         public const int RankEasy = 1;
@@ -143,13 +144,14 @@ namespace ElementalBuddies
         }
 
         // Wellen-Erfolge, die nach dem Erreichen der Welle neu hinzukamen (z. B. „Blutdurst“ mit dem Berserker),
-        // still aus der gespeicherten Bestwelle ohne Cheats nachtragen – höchste Stufe, auf der sie reicht
+        // still aus der gespeicherten Bestwelle ohne Cheats nachtragen – höchste Stufe, auf der sie reicht.
+        // Gebundene Erfolge (Champion/Stufe/Map/Voraussetzungen, Skin-Erfolge) nie: die Bestwelle kennt diese Umstände nicht.
         private static void GrantReachedWaves(AchievementDatabaseSO db)
         {
             bool changed = false;
             foreach (var a in db.Achievements)
             {
-                if (a == null || string.IsNullOrEmpty(a.Id) || a.Condition != AchievementCondition.ReachWave) continue;
+                if (a == null || string.IsNullOrEmpty(a.Id) || a.Condition != AchievementCondition.ReachWave || a.IsBound) continue;
                 int old;
                 _achieved.TryGetValue(a.Id, out old);
                 for (int r = MaxRank; r > old; r--)
@@ -235,7 +237,11 @@ namespace ElementalBuddies
             var db = Database;
             if (db != null)
                 foreach (var a in db.Achievements)
-                    if (a != null && !string.IsNullOrEmpty(a.Id)) PlayerPrefs.DeleteKey(AchievementPrefix + a.Id);
+                    if (a != null && !string.IsNullOrEmpty(a.Id))
+                    {
+                        PlayerPrefs.DeleteKey(AchievementPrefix + a.Id);
+                        for (int r = RankEasy; r <= MaxRank; r++) PlayerPrefs.DeleteKey(AchWaveKey(a.Id, r));
+                    }
             PlayerPrefs.DeleteKey(BossKindsKey);
             PlayerPrefs.DeleteKey(AchBestWaveKey);
             for (int r = RankEasy; r <= MaxRank; r++)
@@ -261,11 +267,13 @@ namespace ElementalBuddies
             if (db == null) return;
             rank = R(rank);
             foreach (var a in db.Achievements)
-                if (a != null && !string.IsNullOrEmpty(a.Id) && AchievedRank(a.Id) < rank)
-                {
-                    _achieved[a.Id] = rank;
-                    PlayerPrefs.SetInt(AchievementPrefix + a.Id, rank);
-                }
+            {
+                if (a == null || string.IsNullOrEmpty(a.Id)) continue;
+                int r = AchievementRules.UnlockAllRank(rank, a.MinRank, MaxRank); // Gold-Erfolge (nur Schwer) mit Rang Schwer
+                if (AchievedRank(a.Id) >= r) continue;
+                _achieved[a.Id] = r;
+                PlayerPrefs.SetInt(AchievementPrefix + a.Id, r);
+            }
             string bossKey = BossKindsKey + "_" + rank;
             PlayerPrefs.SetInt(bossKey, PlayerPrefs.GetInt(bossKey, 0) | ((1 << Mathf.Max(0, db.BossKinds.Count)) - 1));
             PlayerPrefs.Save();
@@ -293,6 +301,31 @@ namespace ElementalBuddies
             PlayerPrefs.SetInt(key, wave);
             PlayerPrefs.Save();
             OnProgressChanged?.Invoke();
+        }
+
+        // ---------------- Gebundene Wellen-Erfolge (Skin-Erfolge) ----------------
+
+        public static string AchWaveKey(string id, int rank) => AchWavePrefix + id + "_" + rank;
+
+        // Beste Welle eines gebundenen Wellen-Erfolgs auf der gespielten Stufe merken (nur wenn er im Spiel geprüft
+        // wurde, also mit passendem Champion/Map; AchievementManager.Check, ohne Cheats)
+        public static void RecordAchievementWave(AchievementDefinition a, int wave)
+        {
+            if (a == null || string.IsNullOrEmpty(a.Id)) return;
+            Load();
+            string key = AchWaveKey(a.Id, CurrentRank);
+            if (wave <= PlayerPrefs.GetInt(key, 0)) return;
+            PlayerPrefs.SetInt(key, wave);
+            PlayerPrefs.Save();
+        }
+
+        // Beste Welle des gebundenen Erfolgs, die für diese Stufe zählt (Maximum über diese und höhere Stufen)
+        public static int AchievementWaveFor(string id, int rank)
+        {
+            int best = 0;
+            if (string.IsNullOrEmpty(id)) return best;
+            for (int r = R(rank); r <= MaxRank; r++) best = Mathf.Max(best, PlayerPrefs.GetInt(AchWaveKey(id, r), 0));
+            return best;
         }
 
         // ---------------- Boss-Arten (kumulativ, pro Stufe) ----------------
@@ -516,7 +549,8 @@ namespace ElementalBuddies
             switch (a.Condition)
             {
                 case AchievementCondition.ReachWave:
-                    current = Mathf.Max(BestWaveReachedFor(rank), live);
+                    // Gebunden (z. B. „Welle 10 als Magier“): eigene Bestwelle des Erfolgs statt der globalen
+                    current = Mathf.Max(a.IsBound ? AchievementWaveFor(a.Id, rank) : BestWaveReachedFor(rank), live);
                     break;
                 case AchievementCondition.DefeatBossKinds:
                     current = BossKindsDefeatedFor(rank);
@@ -564,7 +598,7 @@ namespace ElementalBuddies
                 int rank = AchievedRank(a.Id);
                 string marks = "";
                 for (int r = RankEasy; r <= MaxRank; r++) marks += rank >= r ? RankName(r).Substring(0, 1) : "-";
-                sb.AppendLine($"  [{marks}] {a.Id} „{a.Title}“ (Rang {rank}{(rank > 0 ? " = " + RankName(rank) : "")}) → {(a.IsTrophy ? "Trophäe" : GetUnlockName(a.Unlock))}");
+                sb.AppendLine($"  [{marks}] {a.Id} „{a.Title}“ (Rang {rank}{(rank > 0 ? " = " + RankName(rank) : "")}) → {(ShopCatalogSO.RewardName(a.Id).Length > 0 ? "Skin " + ShopCatalogSO.RewardName(a.Id) : a.IsTrophy ? "Trophäe" : GetUnlockName(a.Unlock))}");
             }
             foreach (UnlockId id in Enum.GetValues(typeof(UnlockId)))
             {

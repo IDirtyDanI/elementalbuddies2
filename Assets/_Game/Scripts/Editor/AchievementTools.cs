@@ -77,6 +77,8 @@ namespace ElementalBuddies.EditorTools
             added += Add(db, "bloodlust", "Blutdurst", AchievementCondition.ReachWave, 15, 0, -1, UnlockId.ChampionBerserker);
             // Fünfter Champion (Schamane, 2026-11-09): Reihe W6 / W10 / W15 / W20
             added += Add(db, "spiritcaller", "Geisterrufer", AchievementCondition.ReachWave, 20, 0, -1, UnlockId.ChampionShaman);
+            // Skin-Erfolge (2026-12-08, Plan Skin-Erfolge): je Champion 5, Belohnung = Shop-Skins (ShopItemSO.AchievementId)
+            added += AddSkinAchievements(db);
 
             AddUnlock(db, UnlockId.ChampionKnight, "Schwertkämpfer");
             AddUnlock(db, UnlockId.ChampionArcher, "Bogenschütze");
@@ -91,6 +93,7 @@ namespace ElementalBuddies.EditorTools
             AddUnlock(db, UnlockId.ChampionShaman, "Schamane");
 
             AssignIcons(db);
+            AssignSkinItems();
 
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();
@@ -112,6 +115,136 @@ namespace ElementalBuddies.EditorTools
                 Unlock = unlock,
             });
             return 1;
+        }
+
+        // ---------------- Skin-Erfolge ----------------
+
+        private const int Mage = (int)ChampionClass.Mage, Knight = (int)ChampionClass.Knight, Archer = (int)ChampionClass.Archer,
+                          Berserker = (int)ChampionClass.Berserker, Shaman = (int)ChampionClass.Shaman;
+        private const string ForestMap = "forest"; // MapDefinitionSO.Id des Walddorfs (Resources/Maps)
+        public const int GoldWave = 40;            // Gold-Erfolg: Welle 40 auf Schwer (Nutzerwunsch 2026-12-08)
+
+        // Belohnungs-Skins: Erfolgs-Id → Shop-Item-Ids (setzt ShopItemSO.AchievementId; übersteht ein neues ShopSetup)
+        public static readonly string[,] SkinRewards =
+        {
+            { "mage_apprentice", "mage_gnarled" }, { "mage_fusion", "mage_archmage" }, { "mage_bosses", "mage_flamestaff" },
+            { "mage_dawn", "mage_starweaver" }, { "mage_gold", "mage_goldweapon" }, { "mage_gold", "mage_goldarmor" },
+            { "knight_guard", "knight_mace" }, { "knight_boss", "knight_blackknight" }, { "knight_bosses", "knight_sunblade" },
+            { "knight_dawn", "knight_sunpaladin" }, { "knight_gold", "knight_goldweapon" }, { "knight_gold", "knight_goldarmor" },
+            { "archer_eagle", "archer_longbow" }, { "archer_loot", "archer_autumn" }, { "archer_ranger", "archer_frostbow" },
+            { "archer_dawn", "archer_shadow" }, { "archer_gold", "archer_goldweapon" }, { "archer_gold", "archer_goldarmor" },
+            { "berserker_frenzy", "berserker_warhammer" }, { "berserker_skulls", "berserker_frostwolf" }, { "berserker_harvest", "berserker_emberaxe" },
+            { "berserker_dawn", "berserker_emberwarrior" }, { "berserker_gold", "berserker_goldweapon" }, { "berserker_gold", "berserker_goldarmor" },
+            { "shaman_ancestors", "shaman_antlerstaff" }, { "shaman_bond", "shaman_steppenwind" }, { "shaman_elements", "shaman_stormtotem" },
+            { "shaman_dawn", "shaman_spiritcaller" }, { "shaman_gold", "shaman_goldweapon" }, { "shaman_gold", "shaman_goldarmor" },
+        };
+
+        private static int AddSkinAchievements(AchievementDatabaseSO db)
+        {
+            int n = 0;
+            const AchievementCondition Wave = AchievementCondition.ReachWave, Dawn = AchievementCondition.SurviveDawn,
+                Boss = AchievementCondition.DefeatBoss, Shards = AchievementCondition.ShardsCollected,
+                Fusions = AchievementCondition.FusionBuddiesOnField, Buddies = AchievementCondition.BaseBuddiesAtLevel;
+
+            n += AddSkin(db, "mage_apprentice", "Zauberlehrling", Wave, 10, Mage);
+            n += AddSkin(db, "mage_fusion", "Elementarbund", Fusions, 2, Mage);
+            n += AddSkin(db, "mage_bosses", "Flammenprobe", Boss, 2, Mage);
+            n += AddSkin(db, "mage_dawn", "Sternstunde", Dawn, 1, Mage);
+            n += AddGold(db, "mage_gold", "Goldener Magier", Mage, "mage_apprentice", "mage_fusion", "mage_bosses", "mage_dawn");
+
+            n += AddSkin(db, "knight_guard", "Schildwache", Wave, 12, Knight);
+            n += AddSkin(db, "knight_boss", "Bossbezwinger", Boss, 1, Knight);
+            n += AddSkin(db, "knight_bosses", "Königsgarde", Boss, 3, Knight);
+            n += AddSkin(db, "knight_dawn", "Erster Sonnenstrahl", Dawn, 1, Knight);
+            n += AddGold(db, "knight_gold", "Goldener Schwertkämpfer", Knight, "knight_guard", "knight_boss", "knight_bosses", "knight_dawn");
+
+            n += AddSkin(db, "archer_eagle", "Adlerauge", Wave, 12, Archer);
+            n += AddSkin(db, "archer_loot", "Beutejäger", Shards, 800, Archer);
+            n += AddSkin(db, "archer_ranger", "Waldläufer", Wave, 15, Archer, ForestMap);
+            n += AddSkin(db, "archer_dawn", "Schattenpfad", Dawn, 1, Archer, ForestMap);
+            n += AddGold(db, "archer_gold", "Goldener Bogenschütze", Archer, "archer_eagle", "archer_loot", "archer_ranger", "archer_dawn");
+
+            n += AddSkin(db, "berserker_frenzy", "Kampfrausch", Wave, 12, Berserker);
+            n += AddSkin(db, "berserker_skulls", "Schädelspalter", Boss, 2, Berserker);
+            n += AddSkin(db, "berserker_harvest", "Blutige Ernte", Shards, 1500, Berserker);
+            n += AddSkin(db, "berserker_dawn", "Glut der Morgenröte", Dawn, 1, Berserker);
+            n += AddGold(db, "berserker_gold", "Goldener Berserker", Berserker, "berserker_frenzy", "berserker_skulls", "berserker_harvest", "berserker_dawn");
+
+            n += AddSkin(db, "shaman_ancestors", "Ahnenruf", Wave, 12, Shaman);
+            n += AddSkin(db, "shaman_bond", "Geisterbund", Fusions, 3, Shaman);
+            n += AddSkin(db, "shaman_elements", "Stimme der Elemente", Buddies, 4, Shaman, "", 3);
+            n += AddSkin(db, "shaman_dawn", "Geisterstunde", Dawn, 1, Shaman);
+            n += AddGold(db, "shaman_gold", "Goldener Schamane", Shaman, "shaman_ancestors", "shaman_bond", "shaman_elements", "shaman_dawn");
+            return n;
+        }
+
+        // Neuer Skin-Erfolg (Trophäe ohne Freischaltung). Bestehende Einträge behalten Schwelle/Texte; nur wenn sie noch
+        // keine Einschränkung haben, werden Champion/Stufe/Map/Voraussetzungen nachgetragen.
+        private static int AddSkin(AchievementDatabaseSO db, string id, string title, AchievementCondition condition, int threshold,
+                                   int champion, string mapId = "", int level = 2, int minRank = 0, params string[] requires)
+        {
+            var a = db.Find(id);
+            int added = 0;
+            if (a == null)
+            {
+                a = new AchievementDefinition { Id = id, Title = title, Condition = condition, Threshold = threshold, Level = level, Element = -1, Unlock = UnlockId.None };
+                db.Achievements.Add(a);
+                added = 1;
+            }
+            if (added == 1 || !a.IsBound)
+            {
+                a.Champion = champion;
+                a.MinRank = minRank;
+                a.MapId = mapId ?? "";
+                a.Requires = requires ?? new string[0];
+            }
+            return added;
+        }
+
+        // Gold-Erfolg: Welle 40 auf Schwer als <Champion>, nach den vier anderen Erfolgen des Champions. Alte Fassung
+        // (Morgengrauen auf Schwer, noch unveröffentlicht) wird einmalig auf diese Bedingung umgestellt.
+        private static int AddGold(AchievementDatabaseSO db, string id, string title, int champion, params string[] requires)
+        {
+            var old = db.Find(id);
+            if (old != null && old.Condition == AchievementCondition.SurviveDawn)
+            {
+                old.Condition = AchievementCondition.ReachWave;
+                old.Threshold = GoldWave;
+                old.MinRank = Progression.RankHard;
+                Debug.Log($"AchievementTools: „{old.Title}“ auf Welle {GoldWave} (Schwer) umgestellt.");
+            }
+            return AddSkin(db, id, title, AchievementCondition.ReachWave, GoldWave, champion, "", 2, Progression.RankHard, requires);
+        }
+
+        // ShopItemSO.AchievementId der Belohnungs-Items setzen (nur leere Felder; fehlende Items werden übersprungen)
+        public static int AssignSkinItems()
+        {
+            int set = 0;
+            for (int i = 0; i < SkinRewards.GetLength(0); i++)
+            {
+                string achId = SkinRewards[i, 0], itemId = SkinRewards[i, 1];
+                var item = FindShopItem(itemId);
+                if (item == null || !string.IsNullOrEmpty(item.AchievementId)) continue;
+                item.AchievementId = achId;
+                EditorUtility.SetDirty(item);
+                set++;
+            }
+            if (set > 0)
+            {
+                AssetDatabase.SaveAssets();
+                Debug.Log($"AchievementTools: AchievementId an {set} Shop-Item(s) gesetzt.");
+            }
+            return set;
+        }
+
+        private static ShopItemSO FindShopItem(string id)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:ShopItemSO"))
+            {
+                var it = AssetDatabase.LoadAssetAtPath<ShopItemSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (it != null && it.Id == id) return it;
+            }
+            return null;
         }
 
         private static void AddUnlock(AchievementDatabaseSO db, UnlockId id, string name)

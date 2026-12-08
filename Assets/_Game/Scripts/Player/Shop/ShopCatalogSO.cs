@@ -68,5 +68,34 @@ namespace ElementalBuddies
         public static ShopItemSO FindItem(string id) => Instance != null ? Instance.Find(id) : null;
         public static ShopItemSO FindItem(ChampionClass cls, ShopSlot slot, int netIndex) => Instance != null ? Instance.Find(cls, slot, netIndex) : null;
         public static List<ShopItemSO> ItemsOf(ChampionClass cls, ShopSlot slot) => Instance != null ? Instance.ItemsFor(cls, slot) : new List<ShopItemSO>();
+
+        // Items, die dieser Erfolg freischaltet (ShopItemSO.AchievementId; Waffe vor Rüstung) – leer ohne Katalog/Id
+        public static List<ShopItemSO> ItemsForAchievement(string achievementId)
+        {
+            var list = new List<ShopItemSO>();
+            var cat = Instance;
+            if (cat == null || string.IsNullOrEmpty(achievementId)) return list;
+            foreach (var it in cat.Items)
+                if (it != null && it.AchievementId == achievementId) list.Add(it);
+            list.Sort((a, b) => a.Slot.CompareTo(b.Slot));
+            return list;
+        }
+
+        // Belohnungs-Skin(s) eines Erfolgs als Text, z. B. "Knorrenstab" bzw. "Goldener Stab + Goldene Robe"; "" ohne Items
+        public static string RewardName(string achievementId)
+        {
+            var items = ItemsForAchievement(achievementId);
+            var names = new List<string>();
+            foreach (var it in items) names.Add(!string.IsNullOrEmpty(it.DisplayName) ? it.DisplayName : it.Id);
+            return string.Join(" + ", names.ToArray());
+        }
+
+        // Icon des ersten Belohnungs-Items (Waffe zuerst); null ohne Items/Icon
+        public static Sprite RewardIcon(string achievementId)
+        {
+            foreach (var it in ItemsForAchievement(achievementId))
+                if (it.Icon != null) return it.Icon;
+            return null;
+        }
     }
 }

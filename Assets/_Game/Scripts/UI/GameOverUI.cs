@@ -383,13 +383,15 @@ namespace ElementalBuddies
             int nextDiff = int.MaxValue;
             foreach (var a in Progression.All)
             {
-                if (a == null || a.Condition != AchievementCondition.ReachWave || Progression.IsAchieved(a)) continue;
+                if (a == null || a.Condition != AchievementCondition.ReachWave || Progression.IsAchieved(a) || !AchievementManager.IsEligible(a)) continue;
                 int d = a.Threshold - wave;
                 if (d > 0 && d < nextDiff) { nextDiff = d; next = a; }
             }
             if (next != null && nextDiff <= 5)
             {
-                string unlock = !next.IsTrophy && Progression.Database != null ? $" – schaltet {Progression.Database.GetUnlockName(next.Unlock)} frei" : "";
+                string skin = ShopCatalogSO.RewardName(next.Id);
+                string unlock = skin.Length > 0 ? $" – Skin {skin}"
+                              : !next.IsTrophy && Progression.Database != null ? $" – schaltet {Progression.Database.GetUnlockName(next.Unlock)} frei" : "";
                 list.Add($"Noch {nextDiff} {(nextDiff == 1 ? "Welle" : "Wellen")} bis zum Erfolg „{next.Title}“{unlock}");
             }
             return list;

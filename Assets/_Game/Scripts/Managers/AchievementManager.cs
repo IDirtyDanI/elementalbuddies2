@@ -134,7 +134,7 @@ namespace ElementalBuddies
                         break;
                     case AchievementCondition.ReachWave:
                         // Wellen-Erfolge laufen über HandleWaveStart; hier nur der Fortschritt (laufende Welle)
-                        if (_waveManager != null && _waveManager.IsWaveActive && AchievementsAllowed) Progression.ReportLive(a.Id, _waveManager.CurrentWaveIndex + 1);
+                        if (_waveManager != null && _waveManager.IsWaveActive && AchievementsAllowed && IsEligible(a)) Progression.ReportLive(a.Id, _waveManager.CurrentWaveIndex + 1);
                         continue;
                     default:
                         continue;
@@ -203,10 +203,42 @@ namespace ElementalBuddies
             foreach (var a in _pending) Check(a, value);
         }
 
+        // ---------------- Einschränkungen (Skin-Erfolge) ----------------
+
+        // Lokal gespielter Champion (im Koop die eigene Figur; vor dem Netz-Spawn die Menü-Wahl)
+        public static ChampionClass LocalChampion =>
+            PlayerAbilities.Instance != null ? PlayerAbilities.Instance.ActiveClass : GameSession.SelectedChampion;
+
+        // Map der laufenden Szene (im Koop die Map des Hosts; im Menü die gewählte Map)
+        public static string CurrentMapId
+        {
+            get
+            {
+                var ctx = MapContext.Instance;
+                return ctx != null && ctx.Map != null ? ctx.Map.Id : GameSession.MapId;
+            }
+        }
+
+        private static readonly System.Func<string, bool> AchievedAnyRank = id => Progression.AchievedRank(id) > 0;
+
+        // Darf der Erfolg in diesem Spiel geprüft werden? Champion = lokal gespielter, Mindeststufe = gespielte Stufe,
+        // Map = laufende Szene, Voraussetzungen auf beliebiger Stufe erreicht. Ungebundene Erfolge: immer.
+        public static bool IsEligible(AchievementDefinition a)
+        {
+            if (a == null) return false;
+            if (!a.IsBound) return true;
+            return AchievementRules.Eligible(a.Champion, a.MinRank, a.MapId, a.Requires,
+                (int)LocalChampion, Progression.CurrentRank, CurrentMapId, AchievedAnyRank);
+        }
+
         private void Check(AchievementDefinition a, int value)
         {
             if (!AchievementsAllowed) return;
+            // Gefilterte Erfolge (anderer Champion/Map, zu leichte Stufe, Voraussetzungen fehlen): auch kein Fortschritt
+            if (!IsEligible(a)) return;
             Progression.ReportLive(a.Id, value);
+            // Gebundene Wellen-Erfolge: eigene Bestwelle pro Erfolg (die globale Bestwelle ist champion-/map-unabhängig)
+            if (a.Condition == AchievementCondition.ReachWave && a.IsBound) Progression.RecordAchievementWave(a, value);
             // Neu ist ein Erfolg auch, wenn er bisher nur auf einer leichteren Stufe erreicht wurde
             if (value < Mathf.Max(1, a.Threshold) || Progression.IsAchieved(a.Id)) return;
             Progression.Grant(a);
@@ -219,17 +251,19 @@ namespace ElementalBuddies
             if (a != null && !EarnedThisGame.Contains(a)) EarnedThisGame.Add(a);
             OnAchievementEarned?.Invoke(a);
             if (!ShowToast || a == null) return;
-            if (!UsePopup || !AchievementPopupUI.Show(a)) ToastUI.Show(ToastText(a), a.Icon);
+            if (!UsePopup || !AchievementPopupUI.Show(a)) ToastUI.Show(ToastText(a), AchievementDatabaseSO.DisplayIcon(a));
             GameAudio.Play(GameAudio.Has(Sound) ? Sound : GameAudio.Has(SfxId.ShrineCaptured) ? SfxId.ShrineCaptured : SfxId.Fusion, PlayerAbilities.Instance != null ? PlayerAbilities.Instance.transform.position : Vector3.zero);
         }
 
         // "Erfolg (Normal): Zwillingskraft – 2er-Fusionen ab dem nächsten Spiel auf Normal und Leicht"
-        // (Trophäe: nur "Erfolg (Normal): <Titel>"); Stufe = höchster erreichter Rang des Erfolgs
+        // (Skin-Erfolg: "… – Skin freigeschaltet: Knorrenstab"; Trophäe: nur "Erfolg (Normal): <Titel>"); Stufe = höchster erreichter Rang des Erfolgs
         public static string ToastText(AchievementDefinition a)
         {
             if (a == null) return "";
             int rank = Mathf.Max(1, Progression.AchievedRank(a));
             string head = $"Erfolg ({Progression.RankName(rank)}): {a.Title}";
+            string skin = ShopCatalogSO.RewardName(a.Id);
+            if (skin.Length > 0) return $"{head} – Skin freigeschaltet: {skin}";
             if (a.IsTrophy) return head;
             string unlock = Progression.GetUnlockName(a.Unlock);
             if (Progression.IsUnlockedPersistent(a.Unlock, rank)) return $"{head} – {unlock} ab dem nächsten Spiel {Progression.RankScopeText(rank)}";

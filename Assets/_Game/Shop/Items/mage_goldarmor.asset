@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 811417d07595845e49d48e75c3c8703e, type: 3}
+  m_Name: mage_goldarmor
+  m_EditorClassIdentifier: Assembly-CSharp::ElementalBuddies.ShopItemSO
+  Id: mage_goldarmor
+  Class: 0
+  Slot: 1
+  Tier: 3
+  DisplayName: Goldene Robe
+  Description: "Robe und Hut aus goldenem Stoff, golden gl\xFChender Kristall."
+  Price: 2000
+  AchievementId: mage_gold
+  Icon: {fileID: 21300000, guid: 062a606985db24af0acab286e366de56, type: 3}
+  NetIndex: 3
+  RightHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  LeftHand:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Back:
+    Prefab: {fileID: 0}
+    OverrideTransform: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    WorldScale: 1
+  Materials:
+  - SourceMaterial: Mage2_Robe
+    Replacement: {fileID: 2100000, guid: d5857c26239574189ba62da4fca20571, type: 2}
+  - SourceMaterial: Mage2_Hat
+    Replacement: {fileID: 2100000, guid: 77b929852da964927a0377f2561b696b, type: 2}
+  - SourceMaterial: Mage2_RobeInner
+    Replacement: {fileID: 2100000, guid: faf9fbbb9679b4810897c5674b520dda, type: 2}
+  - SourceMaterial: Mage2_Violet
+    Replacement: {fileID: 2100000, guid: d2509af5b29904a37aa7e96947acf32c, type: 2}
+  - SourceMaterial: Mage2_Gold
+    Replacement: {fileID: 2100000, guid: ec690f3c2d2824648a390f4c6df78464, type: 2}
+  - SourceMaterial: Mage2_Belt
+    Replacement: {fileID: 2100000, guid: 286516193371e4ee69504288b0caf794, type: 2}
+  - SourceMaterial: Mage2_Shoe
+    Replacement: {fileID: 2100000, guid: 1f10ae4df8331415b98869c1bb658338, type: 2}
+  - SourceMaterial: Mage2_Crystal
+    Replacement: {fileID: 2100000, guid: b8250c37f117e42fca535c60330973c0, type: 2}
+  AddOns:
+  - Prefab: {fileID: 5568165198044020897, guid: 95739de951e9b4eec994fdb8de5aee89, type: 3}
+    Bone: 54
+    LocalPosition: {x: 0, y: 0.08, z: 0.02}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Mirror: 0

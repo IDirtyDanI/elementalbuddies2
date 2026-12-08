@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Schwarzer Ritter
   Description: Dunkler Stahl und ein blutroter Wappenrock.
   Price: 200
+  AchievementId: knight_boss
   Icon: {fileID: 21300000, guid: e55abc2f797f546318f837e4fb203465, type: 3}
   NetIndex: 1
   RightHand:

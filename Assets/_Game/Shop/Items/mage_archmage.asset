@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Erzmagier
   Description: "K\xF6nigsblaue Robe mit Silberborten."
   Price: 200
+  AchievementId: mage_fusion
   Icon: {fileID: 21300000, guid: ed5f1c0cd3a3144a0ad1e9ec68b7040e, type: 3}
   NetIndex: 1
   RightHand:

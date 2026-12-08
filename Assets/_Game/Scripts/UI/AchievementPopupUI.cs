@@ -217,8 +217,9 @@ namespace ElementalBuddies
             var db = AchievementDatabaseSO.Instance;
             if (MedalIcon != null)
             {
-                MedalIcon.sprite = a.Icon;
-                MedalIcon.enabled = a.Icon != null;
+                var ms = AchievementDatabaseSO.DisplayIcon(a); // ohne eigenes Icon: Icon des Belohnungs-Skins
+                MedalIcon.sprite = ms;
+                MedalIcon.enabled = ms != null;
             }
             if (MedalFrame != null && db != null && db.MedalFrame != null) MedalFrame.sprite = db.MedalFrame;
             if (Header != null) Header.text = $"Erfolg freigeschaltet! ({Progression.RankName(rank)})";
@@ -234,7 +235,7 @@ namespace ElementalBuddies
             }
         }
 
-        // "Ab dem nächsten Spiel auf Normal und Leicht: Schwertkämpfer" · Teil-Freischaltung · "Trophäe"
+        // "Ab dem nächsten Spiel auf Normal und Leicht: Schwertkämpfer" · Teil-Freischaltung · "Skin freigeschaltet: …" · "Trophäe"
         // rank = Stufe, auf der der Erfolg erreicht wurde
         public static string RewardText(AchievementDefinition a, int rank, out Sprite icon)
         {
@@ -243,6 +244,12 @@ namespace ElementalBuddies
             {
                 icon = null;
                 return "";
+            }
+            string skin = ShopCatalogSO.RewardName(a.Id);
+            if (skin.Length > 0)
+            {
+                icon = ShopCatalogSO.RewardIcon(a.Id);
+                return $"Skin freigeschaltet: <b>{skin}</b>";
             }
             if (a.IsTrophy)
             {

@@ -19,6 +19,7 @@ MonoBehaviour:
   DisplayName: Geisterrufer
   Description: Nachtblau, leuchtende Geisterzeichen und eine Wolfsmaske.
   Price: 800
+  AchievementId: shaman_dawn
   Icon: {fileID: 21300000, guid: d64dc70f1694c46638cdc62a87c0c88b, type: 3}
   NetIndex: 2
   RightHand:
