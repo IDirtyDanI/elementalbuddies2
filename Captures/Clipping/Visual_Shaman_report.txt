@@ -1,0 +1,43 @@
+== Visual_Shaman
+Idle                0/30 Frames  max   0.0 cm  ok
+Walk                0/30 Frames  max   0.0 cm  ok
+Walk_B              0/30 Frames  max   0.0 cm  ok
+Walk_L              0/30 Frames  max   0.0 cm  ok
+Walk_R              0/30 Frames  max   0.0 cm  ok
+Walk_Rb             0/30 Frames  max   0.0 cm  ok
+Walk_Lb             0/30 Frames  max   0.0 cm  ok
+Run                 0/30 Frames  max   0.0 cm  ok
+Run_B               0/30 Frames  max   0.0 cm  ok
+Run_L               0/30 Frames  max   0.0 cm  ok
+Run_R               0/30 Frames  max   0.0 cm  ok
+Run_Rb              0/30 Frames  max   0.0 cm  ok
+Run_Lb              0/30 Frames  max   0.0 cm  ok
+JumpStart           0/30 Frames  max   0.0 cm  ok
+InAir               0/30 Frames  max   0.0 cm  ok
+JumpLand            0/30 Frames  max   0.0 cm  ok
+Cast                0/30 Frames  max   0.0 cm  ok
+Cast+Run            0/30 Frames  max   0.0 cm  ok
+Wave                0/30 Frames  max   0.0 cm  ok
+Wave+Run            1/30 Frames  max   8.7 cm  t=0.19s Rechts:W2_TotemStaff ↔ LeftHand/Hero2_Skin
+Summon              0/30 Frames  max   0.0 cm  ok
+Summon+Run          0/30 Frames  max   0.0 cm  ok
+Dash                0/30 Frames  max   0.0 cm  ok
+PlantTotem         14/30 Frames  max   7.6 cm  t=0.24s Rechts:W2_TotemStaff ↔ LeftHand/Hero2_Skin
+Gesamt: max 8.7 cm
+
+Alle Treffer (Clip;Zeit s;Tiefe cm;Waffe;Körperteil):
+Wave+Run;0.189;8.72;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.135;7.10;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.162;7.29;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.189;6.20;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.216;6.32;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.243;7.57;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.270;4.47;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.297;2.89;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.324;5.64;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.351;5.48;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.378;5.55;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.406;5.67;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.433;2.98;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.460;1.00;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin
+PlantTotem;0.541;3.30;Rechts:W2_TotemStaff;LeftHand/Hero2_Skin

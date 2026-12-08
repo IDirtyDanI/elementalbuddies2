@@ -1,0 +1,43 @@
+== Knight_MaceRoundShield
+Idle                0/15 Frames  max   0.0 cm  ok
+Walk                0/15 Frames  max   0.0 cm  ok
+Walk_B              0/15 Frames  max   0.0 cm  ok
+Walk_L              0/15 Frames  max   0.0 cm  ok
+Walk_R              0/15 Frames  max   0.0 cm  ok
+Walk_Rb             0/15 Frames  max   0.0 cm  ok
+Walk_Lb             0/15 Frames  max   0.0 cm  ok
+Run                 0/15 Frames  max   0.0 cm  ok
+Run_B               0/15 Frames  max   0.0 cm  ok
+Run_L               0/15 Frames  max   0.0 cm  ok
+Run_R               0/15 Frames  max   0.0 cm  ok
+Run_Rb              0/15 Frames  max   0.0 cm  ok
+Run_Lb              0/15 Frames  max   0.0 cm  ok
+JumpStart           0/15 Frames  max   0.0 cm  ok
+InAir               0/15 Frames  max   0.0 cm  ok
+JumpLand            0/15 Frames  max   0.0 cm  ok
+Slash1              0/15 Frames  max   0.0 cm  ok
+Slash1+Run          0/15 Frames  max   0.0 cm  ok
+Slash2              0/15 Frames  max   0.0 cm  ok
+Slash2+Run          0/15 Frames  max   0.0 cm  ok
+Slash3              0/15 Frames  max   0.0 cm  ok
+Slash3+Run          0/15 Frames  max   0.0 cm  ok
+FrostStrike         5/15 Frames  max   1.4 cm  t=0.71s Rechts:W2S_Mace ↔ RightLowerArm/Knight2_Steel
+FrostStrike+Run     4/15 Frames  max   1.0 cm  t=0.45s Rechts:W2S_Mace ↔ RightLowerArm/Knight2_Steel
+LightOath           0/15 Frames  max   0.0 cm  ok
+LightOath+Run       0/15 Frames  max   0.0 cm  ok
+Block               0/15 Frames  max   0.0 cm  ok
+Block+Run           0/15 Frames  max   0.0 cm  ok
+FlameWhirl          0/15 Frames  max   0.0 cm  ok
+Earthquake          0/15 Frames  max   0.0 cm  ok
+Gesamt: max 1.4 cm
+
+Alle Treffer (Clip;Zeit s;Tiefe cm;Waffe;Körperteil):
+FrostStrike;0.449;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike;0.513;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike;0.578;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike;0.642;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike;0.706;1.45;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike+Run;0.449;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike+Run;0.513;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike+Run;0.578;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
+FrostStrike+Run;0.642;1.00;Rechts:W2S_Mace;RightLowerArm/Knight2_Steel
