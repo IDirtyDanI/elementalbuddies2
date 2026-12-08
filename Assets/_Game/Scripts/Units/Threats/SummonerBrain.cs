@@ -327,7 +327,7 @@ namespace ElementalBuddies
             if (!_lethalWarned && progress >= LethalWarnProgress && NextRitualLethal)
             {
                 _lethalWarned = true;
-                Broadcast($"{Brain.DisplayName} vollendet gleich sein letztes Ritual – töte ihn, sonst fällt der Nexus!");
+                Broadcast($"Töte {Brain.DisplayName}! Letztes Ritual gleich fertig");
             }
             if (!ChampionThreatRules.RitualCompleted(_ritualElapsed, RitualCompleteTime)) return;
             float fraction = ChampionThreatRules.RitualDamageFraction(_ritualCompletions, RitualDamageSteps);
@@ -338,9 +338,9 @@ namespace ElementalBuddies
             SetProgress(0f);
             ServerFx(lethal ? FxRitualLethal : FxRitualComplete, _dest);
             int left = ChampionThreatRules.RitualsUntilLethal(_ritualCompletions, RitualDamageSteps);
-            if (lethal) Broadcast($"{Brain.DisplayName} hat sein letztes Ritual vollendet – der Nexus zerbricht!");
-            else if (left == 1) Broadcast($"{Brain.DisplayName} hat sein Ritual vollendet! Das nächste Ritual zerstört den Nexus!");
-            else if (left > 1) Broadcast($"{Brain.DisplayName} hat sein Ritual vollendet! Noch {left} Rituale bis zum Fall des Nexus.");
+            if (lethal) Broadcast($"{Brain.DisplayName} hat den Nexus zerstört!");
+            else if (left == 1) Broadcast("Ritual vollendet! Das nächste zerstört den Nexus!");
+            else if (left > 1) Broadcast($"Ritual vollendet! Noch {left} bis zum Fall des Nexus");
             else Broadcast($"{Brain.DisplayName} hat sein Ritual vollendet!");
             var nexus = Nexus.Instance;
             if (nexus != null)
@@ -352,6 +352,8 @@ namespace ElementalBuddies
             }
         }
 
+        // Toast-Band zeigt auf dem Handy nur ~60 Zeichen (iPhone-Test v0.1.17: Restzahl wurde abgeschnitten) –
+        // Wichtiges nach vorn, Texte kurz halten
         private static void Broadcast(string msg)
         {
             foreach (ulong id in UpgradeManager.PlayerIds()) NetGame.SendToast(id, msg, true);
