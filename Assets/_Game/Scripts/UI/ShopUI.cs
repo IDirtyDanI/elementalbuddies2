@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace ElementalBuddies
 {
     // Hauptmenü → Shop (Skin-Shop, Plan „Shop-Plan“ → UI). Alles wird zur Laufzeit gebaut (übersteht „Szene neu bauen“):
-    //  - Knopf „Shop“ in der untersten Knopfreihe (Beenden | Kodex | Shop), Kopie des Erfolge-Knopfs.
+    //  - Knopf „Skins“ (bis 2026-12-08 „Shop“) in der untersten Knopfreihe (Beenden | Kodex | Skins), Kopie des Erfolge-Knopfs.
     //  - Shop-Seite als eigener Canvas: Panel rechts (Pergament), links bleibt die Drehbühne frei – die Kamera-Projektion
     //    wird dafür seitlich verschoben, sodass der Champion mittig im freien Bereich steht. Das Hauptmenü wird solange
     //    ausgeblendet (CanvasGroup), seine Tasten pausieren (MainMenuUI.Update fragt IsOpen ab).
@@ -139,7 +139,7 @@ namespace ElementalBuddies
             return fallback;
         }
 
-        // Knopf „Shop“: unterste Reihe Beenden | Kodex | Shop (gleich breit); liegt direkt hinter „Beenden“ in der
+        // Knopf „Skins“: unterste Reihe Beenden | Kodex | Skins (gleich breit); liegt direkt hinter „Beenden“ in der
         // Hierarchie, damit die Overlays (Einstellungen, Erfolge, Kodex, Beitreten) ihn verdecken
         private void BuildMenuButton()
         {
@@ -154,7 +154,7 @@ namespace ElementalBuddies
             _shopButton.onClick = new Button.ButtonClickedEvent();
             _shopButton.onClick.AddListener(Open);
             var label = go.GetComponentInChildren<TextMeshProUGUI>(true);
-            if (label != null) label.text = "Shop";
+            if (label != null) label.text = "Skins";
             foreach (var img in go.GetComponentsInChildren<Image>(true))
                 if (img.gameObject != go) img.gameObject.SetActive(false); // Pokal-Symbol des Erfolge-Knopfs
 
@@ -449,7 +449,7 @@ namespace ElementalBuddies
             rimg.raycastTarget = false;
             float titleSize = _menu.DetailName != null ? _menu.DetailName.fontSize : 52f;
             Color titleColor = _menu.DetailName != null ? _menu.DetailName.color : Cream;
-            var title = Text(ribbon, "Title", "Shop", _titleFont, titleSize, titleColor, TextAlignmentOptions.Center);
+            var title = Text(ribbon, "Title", "Skins", _titleFont, titleSize, titleColor, TextAlignmentOptions.Center);
             Stretch(title.rectTransform);
             title.rectTransform.offsetMin = new Vector2(40f, 14f);
             title.rectTransform.offsetMax = new Vector2(-40f, -6f);
@@ -684,7 +684,7 @@ namespace ElementalBuddies
             if (MainMenuUI.IsLocked(_cls))
                 sb.Append("  <color=#").Append(ColorUtility.ToHtmlStringRGB(_menu.LockedTextColor)).Append(">Champion noch gesperrt – Ausrüsten geht trotzdem.</color>");
             if (ShopCatalogSO.Instance == null)
-                sb.Append("\n<color=#").Append(ColorUtility.ToHtmlStringRGB(_menu.LockedTextColor)).Append(">Der Shop-Katalog fehlt noch – nur die Standardausrüstung ist verfügbar.</color>");
+                sb.Append("\n<color=#").Append(ColorUtility.ToHtmlStringRGB(_menu.LockedTextColor)).Append(">Der Skin-Katalog fehlt noch – nur die Standardausrüstung ist verfügbar.</color>");
             _info.text = sb.ToString();
 
             // Karten neu aufbauen (wenige Objekte)

@@ -91,7 +91,8 @@ namespace ElementalBuddies
                 var l = row[i].GetComponentInChildren<TextMeshProUGUI>(true);
                 if (l == null) continue;
                 // Text innerhalb des Holzrahmens halten (schmalere Knöpfe); Erfolge: Rand links für das kleinere Pokal-Symbol
-                l.margin = row[i] == ach ? new Vector4(54f, 0f, 10f, 0f) : new Vector4(14f, 0f, 14f, 0f);
+                // (Pokal 14–54 px, Text ab 58 px – vorher überlappte der Pokal bei 172 px Knopfbreite das „E“)
+                l.margin = row[i] == ach ? new Vector4(58f, 0f, 8f, 0f) : new Vector4(14f, 0f, 14f, 0f);
                 if (!l.enableAutoSizing) l.fontSizeMax = l.fontSize;
                 l.enableAutoSizing = true;
                 l.fontSizeMin = Mathf.Min(l.fontSizeMin > 0f ? l.fontSizeMin : l.fontSize, 18f);
@@ -99,8 +100,8 @@ namespace ElementalBuddies
             var icon = ach.Find("Icon") as RectTransform;
             if (icon != null)
             {
-                icon.sizeDelta = new Vector2(44f, 44f);
-                icon.anchoredPosition = new Vector2(32f, icon.anchoredPosition.y);
+                icon.sizeDelta = new Vector2(40f, 40f);
+                icon.anchoredPosition = new Vector2(14f, icon.anchoredPosition.y);
             }
         }
 

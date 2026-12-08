@@ -1,6 +1,7 @@
 # Gemeinsame Werte für die iOS-Skripte (wird per „source“ eingebunden, nicht direkt ausführen).
 # Gerät per Umgebung überschreibbar: IOS_DEVICE=<CoreDevice-ID|Name> ./launch.sh
-DEVICE="${IOS_DEVICE:-D5BE5F22-361D-54DB-AEB0-2D24813CF02C}"
+# UDID des iPhone 16 Pro Max (seit 2026-12-08; die frühere CoreDevice-Id taucht in devicectl nicht mehr auf)
+DEVICE="${IOS_DEVICE:-00008140-00160CC00110801C}"
 BUNDLE_ID="com.buddytd.elementalbuddies"
 TEAM_ID="8UZ2YT2TA7"
 # Zustand von cmd.sh (Zeilenzähler für testout.txt)
